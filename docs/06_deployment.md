@@ -69,4 +69,4 @@ What changed since the first upload:
 | `http://…/no-such-page` → HTTPS 404 page with styles | PASS |
 | Console: no messages from the new page | PASS |
 
-Note: right after the upload, the test browser first showed its old cached copy of the page. Visitors may also see the old version until their browser checks for a new one. The old page loads the old asset URLs, so it stays consistent and does not mix old and new files (D-08 in `04_testing.md`).
+Note: right after the upload, the test browser first showed its old cached copy of the page. Visitors may also see the old version until their browser checks for a new one. The old page requests the old, unversioned asset URLs. It gets either its cached old files or the new ones from the server. In the second case, reading the code shows that the new `main.js` should still work with the old page, but this combination was not tested. The new page always loads the new `?v=3` files (D-08 in `04_testing.md`).
