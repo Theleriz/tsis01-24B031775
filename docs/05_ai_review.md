@@ -7,7 +7,7 @@
 | Scope | All files in `src/`, checked against `docs/requirements.csv`, `docs/03_design.md`, WCAG 2.1 AA and `AGENTS.md` |
 | Prompt and full report | [`ai/exchange-06.md`](../ai/exchange-06.md) |
 | Status | Decisions confirmed by me on 2026-12-06. Accepted and corrected items are implemented in the refactoring step (`ai/exchange-07.md`). |
-| Fix commit | FIXCOMMIT |
+| Fix commit | `823176d4816b896a9203aeff38fc1be85dc22570` (T7: refactoring after agentic review) |
 
 Every finding was checked again in the code, and in the browser where behaviour was involved, before a decision was made. "Verified" in the Evidence column means that check was done; "Re-test" names the test in `docs/tests.csv` that passed after the fix commit above.
 
