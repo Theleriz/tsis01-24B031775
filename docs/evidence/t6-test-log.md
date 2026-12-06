@@ -215,3 +215,26 @@ T-37 form attributes: action null, method null, enctype null, submit disabled fa
 T-38 privacy text ends: kk "… жобаларым, жоспарларым, оқу поштам және GitHub профилім."
      ru "… проекты, планы, учебная почта и профиль GitHub."  en "… projects, plans, study e-mail address and GitHub profile."
 ```
+
+## T-40 … T-42 — deployed site after the second upload (2026-12-06)
+
+The new files were uploaded one by one with the File Manager's "Files" option, because "Zip & Extract" answered "Invalid response from server". The first page view in the test browser was an old cached copy of `index.html`, so the checks used `https://24b031775.freedev.app/?check=t6`.
+
+```
+server: "/" 200, links ?v=3: true, old form action: false, new intro: true
+        assets ?v=3: style.css, i18n.js, main.js, kk.js, ru.js → 200 with charset=utf-8; favicon.svg 200
+        strict-transport-security: max-age=86400
+        content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self';
+                                 connect-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+page:   scripts [locales/kk.js?v=3, locales/ru.js?v=3, js/i18n.js?v=3, js/main.js?v=3]; submit enabled; form action null
+        labels ["KK — Қазақша", "RU — Русский", "EN — English"]
+        kk: lang kk, intro "Маған математика мен деректердің…", __test sentence true, ends "…оқу поштам және GitHub профилім.", offset 89px
+        ru: lang ru, intro "Мне интересно, как математика и данные…", __test sentence true, ends "…учебная почта и профиль GitHub.", offset 89px
+        en: lang en, intro "I am interested in how mathematics and data…", __test sentence true, ends "…study e-mail address and GitHub profile.", offset 65px
+        form: invalid → 3 errors; valid → status "Your e-mail program has been opened…"
+        cookies ["__test"], localStorage ["lang"]
+        console: no messages from this page load (older entries were from earlier loads of the old version)
+375x812: kk/ru/en scrollWidth 375, 0 overflowing; language buttons visible; menu → focus "About"; Escape → focus on menu button
+812x375: menu bottom 374, scrollable, Privacy reachable
+http://24b031775.freedev.app/no-such-page-t6 → https://…/no-such-page-t6, HTTP 404, stylesheet /css/style.css?v=3 applied, 3 links to "/"
+```

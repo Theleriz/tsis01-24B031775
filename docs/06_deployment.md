@@ -30,7 +30,7 @@ Performed with the AI assistant (Claude Code) in its built-in browser and with `
 | UTF-8: page `characterSet` = UTF-8; server sends `text/html; charset=utf-8`, JS as `application/javascript; charset=utf-8` | PASS |
 | Language switching KK → RU → EN changes headings, `<title>` and `<html lang>` (`kk`, `ru`, `en`); Kazakh letters (ә, қ, ң, ө, ү, і) display correctly | PASS |
 | Unknown URL returns HTTP 404 with the trilingual `404.html` | PASS |
-| Security headers from `.htaccess` are sent: `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` | PASS |
+| Security headers from `.htaccess` are sent: `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` | PASS (first deployment; after the second one also `Strict-Transport-Security`, see below) |
 | 375 px viewport: no horizontal scrolling (`scrollWidth` = 375), menu button visible | PASS — screenshot [`evidence/screenshots/deployed-mobile-375-en.jpg`](evidence/screenshots/deployed-mobile-375-en.jpg) |
 | Cookies | Only `__test`, set by the InfinityFree anti-bot system; the site's own code sets none. Disclosed in the privacy block (see below). |
 
@@ -43,6 +43,30 @@ Performed with the AI assistant (Claude Code) in its built-in browser and with `
 | L-03 | Free hosting has no uptime guarantee; the dashboard showed a notice about unreachable IP addresses on the platform. | The site can be temporarily unavailable. | Full source is kept in the public GitHub repository for recovery. |
 | L-04 | Contact form uses `mailto:`. | Visitors without a configured e-mail program cannot send the form directly. A message close to the 2000-character limit in Kazakh or Russian becomes a mailto link of about 12 000 characters, which some mail programs may shorten (review finding R-08). | The e-mail address is shown as text next to the form. |
 
-## Change after first deployment
+## Second deployment (2026-12-06)
 
-- The privacy text (EN in `index.html`, RU and KK in `locales/`) now mentions the hosting cookie. The updated files must be uploaded again (`index.html`, `locales/ru.js`, `locales/kk.js`) and the check repeated.
+What changed since the first upload:
+- the privacy text mentions the hosting cookie and lists the published data;
+- the refactoring after the agentic review (`docs/05_ai_review.md`);
+- the intro sentence no longer mentions algorithms;
+- the `.htaccess` adds HSTS and a stricter CSP;
+- asset links carry `?v=3`.
+
+| Item | Value |
+|---|---|
+| Files uploaded | `.htaccess`, `404.html`, `index.html`, `css/style.css`, `js/main.js`, `locales/kk.js`, `locales/ru.js` (`favicon.svg` and `js/i18n.js` unchanged) |
+| Upload method | File Manager, "Files" option, one folder at a time. "Zip & Extract" of `dist/site.zip` failed with "Invalid response from server", and none of the files on the host changed. |
+| Checks | T-40, T-41, T-42 in `docs/tests.csv` (raw output in `evidence/t6-test-log.md`) — all PASS |
+
+| Check after the second upload | Result |
+|---|---|
+| New files served; asset links `?v=3`, all 200 with `charset=utf-8` | PASS |
+| `Strict-Transport-Security: max-age=86400`; CSP `img-src 'self'`, `connect-src 'none'`, `form-action 'none'` | PASS |
+| Privacy text with `__test` sentence and list of published data in KK, RU, EN (AC-15) | PASS |
+| New intro sentence in KK, RU, EN | PASS |
+| 375 px: no horizontal scrolling in all languages; menu focus and Escape; 812×375 menu scrolls | PASS |
+| Form: errors, status, button enabled by JavaScript; header offset updated under the hosting CSP | PASS |
+| `http://…/no-such-page` → HTTPS 404 page with styles | PASS |
+| Console: no messages from the new page | PASS |
+
+Note: right after the upload, the test browser first showed its old cached copy of the page. Visitors may also see the old version until their browser checks for a new one. The old page loads the old asset URLs, so it stays consistent and does not mix old and new files (D-08 in `04_testing.md`).
