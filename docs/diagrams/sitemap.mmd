@@ -1,0 +1,26 @@
+%% Sitemap - personal website of Zhanat Rishat
+flowchart TD
+    Site["https subdomain on InfinityFree"] --> Home["index.html<br/>single page"]
+    Site --> NotFound["404.html<br/>trilingual not-found page"]
+    NotFound -->|link home| Home
+
+    Home --> Header["Header<br/>name, navigation, KK / RU / EN, menu button"]
+    Home --> Main["main"]
+    Home --> Footer["Footer<br/>link to privacy"]
+
+    Main --> S1["#intro"]
+    Main --> S2["#education"]
+    Main --> S3["#subjects"]
+    Main --> S4["#activities"]
+    Main --> S5["#projects"]
+    Main --> S6["#plans"]
+    Main --> S7["#contact"]
+    Main --> S8["#privacy"]
+
+    Header -.->|anchor links| Main
+    Footer -.-> S8
+
+    S5 -.->|new tab, HTTPS| GH1(["github.com/Theleriz/TaskBoot"])
+    S5 -.->|new tab, HTTPS| GH2(["github.com/Theleriz/OpenCapClone"])
+    S7 -.->|new tab, HTTPS| GH3(["github.com/Theleriz"])
+    S7 -.->|mailto| Mail(["Visitor's e-mail client"])

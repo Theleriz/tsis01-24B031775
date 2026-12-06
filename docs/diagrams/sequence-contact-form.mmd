@@ -1,0 +1,20 @@
+%% UML sequence diagram - contact form (FR-10, AC-10, AC-11)
+sequenceDiagram
+    actor V as Visitor
+    participant F as Contact form (main.js)
+    participant I as i18n.js
+    participant M as Visitor's e-mail client
+
+    V->>F: Fill in name, e-mail, message
+    V->>F: Press Send
+    F->>F: Validate - required fields, e-mail format, maximum lengths
+    alt Some fields are invalid
+        F->>I: Get error messages in the current language
+        I-->>F: Translated messages
+        F-->>V: Show message next to each invalid field, focus the first one
+        Note over F,M: Nothing is sent or stored
+    else All fields are valid
+        F->>M: Open mailto with recipient, subject and body (URL-encoded)
+        F-->>V: Status text - your e-mail program has been opened
+        Note over F,M: No server and no third-party service receives the data
+    end

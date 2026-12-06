@@ -1,0 +1,35 @@
+%% UML sequence diagram - page load and language switching (FR-01, FR-02, FR-03, FR-13)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant H as InfinityFree (HTTPS)
+    participant I as i18n.js
+    participant D as locales (kk.js, ru.js)
+    participant S as localStorage
+
+    V->>B: Open the site URL
+    B->>H: GET index.html, style.css, scripts
+    H-->>B: 200 OK, UTF-8 files
+    B->>D: Run kk.js and ru.js
+    D-->>I: Register Kazakh and Russian dictionaries
+    B->>I: init()
+    I->>B: Read English strings from elements with data-i18n
+    I->>S: getItem("lang")
+    alt A language was saved
+        S-->>I: "ru"
+    else Nothing saved
+        I->>B: Read navigator.languages
+        B-->>I: First of kk / ru / en, otherwise en
+    end
+    I->>B: apply(lang) - textContent, html lang, title, meta description
+
+    V->>B: Click KK button (data-testid lang-kk)
+    B->>I: setLanguage("kk")
+    alt Kazakh dictionary is available
+        I->>B: Replace texts, set html lang = kk, mark KK aria-pressed
+        I->>S: setItem("lang", "kk")
+        B-->>V: Same block, now in Kazakh
+    else Dictionary failed to load
+        I-->>B: Keep English content unchanged
+        B-->>V: Page stays usable in English
+    end

@@ -1,0 +1,36 @@
+%% Component diagram - static website (D-01 ... D-05)
+flowchart LR
+    subgraph Hosting["InfinityFree hosting - htdocs (Apache, HTTPS)"]
+        HT[".htaccess<br/>HTTPS redirect, headers, 404"]
+        IDX["index.html<br/>semantic markup, English text, data-i18n keys"]
+        NF["404.html"]
+        CSS["css/style.css"]
+        JI["js/i18n.js<br/>LanguageSwitcher"]
+        JM["js/main.js<br/>Menu, ContactForm, Reveal"]
+        KK["locales/kk.js"]
+        RU["locales/ru.js"]
+    end
+
+    subgraph Browser["Visitor's browser"]
+        DOM["Rendered page (DOM)"]
+        LS[("localStorage<br/>key: lang")]
+    end
+
+    MAIL(["Visitor's e-mail client"])
+    GH(["GitHub - project repositories"])
+
+    HT -->|serves| IDX
+    HT -->|unknown URL| NF
+    IDX -->|links| CSS
+    IDX -->|loads| KK
+    IDX -->|loads| RU
+    IDX -->|loads| JI
+    IDX -->|loads| JM
+    KK -->|registers dictionary| JI
+    RU -->|registers dictionary| JI
+    JI -->|updates text, html lang, title| DOM
+    JI <-->|read / save language| LS
+    JM -->|menu, animations| DOM
+    JM -->|translated validation messages| JI
+    JM -->|mailto| MAIL
+    DOM -.->|external links| GH
