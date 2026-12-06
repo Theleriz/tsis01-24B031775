@@ -4,9 +4,9 @@
 |---|---|
 | Date | 2026-12-06 |
 | Version tested | Deployed site https://24b031775.freedev.app (first upload of 2026-12-06), plus `src/` at commit `040dbb2` for the local checks |
-| Test cases | [`tests.csv`](tests.csv): 42 tests (40 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once. Both FAIL results are earlier runs that were fixed and re-tested: T-08 (old AC-09 wording, re-tested in T-30) and T-19 (old files on the host, re-tested in T-40) |
+| Test cases | [`tests.csv`](tests.csv): 47 tests (45 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once. Both FAIL results are earlier runs that were fixed and re-tested: T-08 (old AC-09 wording, re-tested in T-30) and T-19 (old files on the host, re-tested in T-40) |
 | Raw outputs | [`evidence/t6-test-log.md`](evidence/t6-test-log.md); screenshots in [`evidence/screenshots/`](evidence/screenshots/) |
-| Who ran the tests | T-01…T-30, the re-tests after the refactoring (T-34…T-39) and the checks after the second upload (T-40…T-42) were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app, and I reviewed the outputs. T-31…T-33 (another person, other browsers, real mail program) were done by me; see section 6. |
+| Who ran the tests | T-01…T-30, the re-tests after the refactoring (T-34…T-39) the checks after the second upload (T-40…T-42) and the re-tests of the design changes and the third upload (T-43…T-47) were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app, and I reviewed the outputs. T-31…T-33 (another person, other browsers, real mail program) were done by me; see section 6. |
 
 ## 1. Automated checks
 
@@ -33,7 +33,7 @@ All scripted browser tests ran on the deployed site, except T-21 and T-22. Those
 | Accessibility (keyboard, alt, contrast) | T-16, T-17, T-18 |
 | Browser compatibility | T-28, T-29 (Chromium), T-32 (Safari or phone browser, Firefox), T-39 (browser cache) |
 | Error handling | T-21, T-22, T-23 |
-| Deployed-site checks | T-19, T-24, T-25, T-40, T-41, T-42 and all browser tests above |
+| Deployed-site checks | T-19, T-24, T-25, T-40, T-41, T-42, T-47 and all browser tests above |
 
 ## 3. Traceability: acceptance criteria → tests
 
@@ -50,7 +50,7 @@ All scripted browser tests ran on the deployed site, except T-21 and T-22. Those
 | AC-09 | Hobbies and activities (achievements, if any) | T-08, T-30 | T-08 FAIL against the old wording; requirement corrected (D-02); T-30 **PASS** |
 | AC-10 | Form errors in the current language | T-10, T-11 | PASS |
 | AC-11 | E-mail program opens with prefilled data | T-12, T-33, T-37 | PASS |
-| AC-12 | 375 px: no horizontal scroll, menu works | T-14, T-15, T-34, T-42 | PASS |
+| AC-12 | 375 px: no horizontal scroll, menu works | T-14, T-15, T-34, T-42, T-43, T-45, T-46, T-47 | PASS |
 | AC-13 | Keyboard focus, order, skip link | T-16, T-35 | PASS |
 | AC-14 | Images have alt text | T-17 | PASS |
 | AC-15 | Privacy statement, no own cookies | T-19, T-20, T-38, T-40 | T-19 FAIL (old files, D-01); after the second upload T-40 **PASS** |

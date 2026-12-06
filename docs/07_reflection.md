@@ -13,7 +13,7 @@ The implementation prompt itself was short ("Да, к сайту"), because the 
 
 ## What I verified myself
 
-I did not rely on the assistant's statements alone. The site was checked on my phone and in Firefox, the contact form was tried with my mail program, and I tested it together with another person. Every test result is in `docs/tests.csv` (42 runs); the two failures were fixed and re-tested (T-30, T-40). After the second upload the live site itself was re-checked (T-40…T-42), not only the local copy.
+I did not rely on the assistant's statements alone. The site was checked on my phone and in Firefox, the contact form was tried with my mail program, and I tested it together with another person. Every test result is in `docs/tests.csv` (47 runs); the two failures were fixed and re-tested (T-30, T-40). After the second upload the live site itself was re-checked (T-40…T-42), not only the local copy.
 
 ## What went wrong or surprised me
 

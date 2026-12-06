@@ -70,3 +70,16 @@ What changed since the first upload:
 | Console: no messages from the new page | PASS |
 
 Note: right after the upload, the test browser first showed its old cached copy of the page. Visitors may also see the old version until their browser checks for a new one. The old page requests the old, unversioned asset URLs. It gets either its cached old files or the new ones from the server. In the second case, reading the code shows that the new `main.js` should still work with the old page, but this combination was not tested. The new page always loads the new `?v=3` files (D-08 in `04_testing.md`).
+
+## Third deployment (2026-12-06): design polish and hero globe
+
+What changed: the CSS polish pass (`docs/03_design.md` §7.1), the hero globe drawn by the new `js/globe.js` (§7.2), and asset links `?v=5`.
+
+| Item | Value |
+|---|---|
+| Files uploaded | `index.html`, `404.html`, `css/style.css`, `js/globe.js` (new) |
+| Upload method | File Manager, "Files" option. The first attempt did not reach the host. The second failed with "Uploads are only allowed to htdocs folders for security reasons", because the upload goes into the folder that is open, not the one highlighted in the tree. After opening `htdocs`, `htdocs/css` and `htdocs/js` with a double-click, the upload worked. |
+| Checks | T-47 in `docs/tests.csv` (raw output in `evidence/t6-test-log.md`) — PASS |
+
+Note on caching: before the upload, the test browser requested `css/style.css?v=5` while the host still had the old file, and kept that old copy under the `?v=5` URL. The live check therefore loaded the same server file under another query (`?fresh=t47`); the server returned the new 15,182-byte file. Visitors who did not open the site in the minutes between the `index.html` and `style.css` uploads get the new files. A new version number (`?v=6`) with the next upload would remove the remaining risk.
+

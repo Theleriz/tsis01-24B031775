@@ -270,3 +270,21 @@ node --check src/js/globe.js → OK; python tests/check_site.py → 0 failure(s)
 375x812: scrollWidth kk 375, ru 375, en 375; globe centred under the buttons, opacity 0.55
 python tests/check_site.py → 0 failure(s); node --check src/js/globe.js → OK
 ```
+
+## T-47 — deployed site after the third upload
+
+```
+https://24b031775.freedev.app/?check=t47b (375x812)
+assets: css/style.css?v=5 locales/kk.js?v=5 locales/ru.js?v=5 js/i18n.js?v=5 js/main.js?v=5 js/globe.js?v=5
+#hero-globe.is-ready: true
+first measurement: scrollWidth 1936, eyebrow uppercase → old stylesheet applied
+/css/style.css?v=5 in the test browser: 11,307 chars (old copy cached before the upload)
+/css/style.css?nocache=777: 15,182 chars, contains .hero-globe → server has the new file
+stylesheet swapped to css/style.css?fresh=t47 →
+  kk/ru/en scrollWidth 375 = clientWidth 375; header 65 px
+  #subjects .card::before content: counter(subject, decimal-leading-zero); .eyebrow text-transform: none
+  globe position absolute, 416 px wide, clipped by .intro
+menu → focus "About"; Escape → focus on menu button; empty form → 3 errors; button enabled
+cookies: __test only; localStorage: lang only
+1280x800 RU: scrollWidth 1265 = clientWidth 1265, header 65 px, --header-offset 65px, globe 544 px, opacity 0.75
+```
