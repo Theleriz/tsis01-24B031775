@@ -112,7 +112,9 @@ for link in page.links:
     if link.startswith("#") and len(link) > 1:
         check(link[1:] in page.ids, f"anchor {link} has a target")
     elif not re.match(r"^(https:|mailto:|#)", link):
-        check((SRC / link).exists(), f"local file exists: {link}")
+        # Asset links carry a version string (?v=N) so that browsers fetch new files after an upload.
+        path = link.split("?", 1)[0]
+        check((SRC / path).exists(), f"local file exists: {path}")
 for path in SRC.rglob("*"):
     if path.is_file() and path.suffix in {".html", ".css", ".js"}:
         text = path.read_text(encoding="utf-8")

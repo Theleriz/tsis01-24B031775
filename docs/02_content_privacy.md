@@ -110,11 +110,11 @@ Permissions from other people: none needed at present — no other person is nam
 
 ## 7. Privacy statement (draft text for the `privacy` block, EN)
 
-> This website is a personal study project. It does not use analytics or any tracking, and its own code sets no cookies. Your language choice is saved only in your browser (localStorage). The contact form does not store or send your data: it only opens your own e-mail program with your message. The personal information shown here is limited to what I chose to publish.
+> This website is a personal study project. It does not use analytics or any tracking, and its own code sets no cookies. Your language choice is saved only in your browser (localStorage). The contact form does not store or send your data: it only opens your own e-mail program with your message. The personal information shown here is limited to what I chose to publish: my name, university, major and year of study, previous school, completed subjects, hobbies and activities, projects, plans, study e-mail address and GitHub profile.
 >
 > The free hosting provider (InfinityFree) sets one technical cookie (`__test`) for its protection against bots; this site does not use it.
 >
-> (Sentence added on 2026-12-06 after the cookie was observed on the deployed site.)
+> (Sentence added on 2026-12-06 after the cookie was observed on the deployed site. The list of published data was added on the same day after review finding R-09, as FR-11 requires.)
 
 The Russian and Kazakh versions are written and reviewed by me before release.
 

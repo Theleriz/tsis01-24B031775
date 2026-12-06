@@ -4,6 +4,24 @@
 (function () {
   'use strict';
 
+  /* ---------- Header height (R-05) ---------- */
+
+  // The header can wrap to two lines (longer KK/RU labels), so the offset used by
+  // scroll-margin-top and the mobile menu height is measured instead of fixed.
+  // A separate variable is used: --header-h is also the header's min-height, and
+  // writing the measured height into it would stop the header from shrinking again.
+  var header = document.querySelector('.site-header');
+
+  function updateHeaderHeight() {
+    if (header) {
+      document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 'px');
+    }
+  }
+
+  updateHeaderHeight();
+  window.addEventListener('resize', updateHeaderHeight);
+  document.addEventListener('languagechange', updateHeaderHeight);
+
   /* ---------- Mobile menu ---------- */
 
   var menuButton = document.querySelector('[data-testid="menu"]');
@@ -18,7 +36,10 @@
 
   if (menuButton && nav) {
     menuButton.addEventListener('click', function () {
-      setMenu(menuButton.getAttribute('aria-expanded') !== 'true', false);
+      var open = menuButton.getAttribute('aria-expanded') !== 'true';
+      setMenu(open, false);
+      // Move focus into the opened menu: the button comes after <nav> in the source (R-02).
+      if (open) { nav.querySelector('a').focus(); }
     });
     nav.addEventListener('click', function (event) {
       if (event.target.closest('a')) { setMenu(false, false); }
@@ -38,6 +59,11 @@
   var form = document.getElementById('contact-form');
 
   if (form) {
+    var submitButton = form.querySelector('[type="submit"]');
+    // The button is disabled in the HTML: without JavaScript the form cannot work
+    // and visitors use the e-mail link next to it (R-04).
+    if (submitButton) { submitButton.disabled = false; }
+
     var status = document.getElementById('cf-status');
     var successText = document.getElementById('cf-success-text');
     var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -97,7 +123,9 @@
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);
 
-      status.textContent = successText.textContent;
+      // Set the text a moment after clearing it, so that a repeated
+      // confirmation is announced again by screen readers (R-07).
+      window.setTimeout(function () { status.textContent = successText.textContent; }, 100);
     });
 
     // Keep a visible status message in the newly selected language.

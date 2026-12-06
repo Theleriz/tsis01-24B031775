@@ -195,3 +195,23 @@ grep -nE "=>|\blet |\bconst |`" src/js/*.js src/locales/*.js → no matches (ES5
        but contains a form that targets an insecure endpoint 'mailto:r_zhanat@kbtu.kz'. …
 errors: none
 ```
+
+## T-34 … T-39 — re-tests after the refactoring (local copy, 2026-12-06)
+
+```
+T-39 first reload (index.html new, main.js from cache): aria-label "KK — Қазақша" present, form action null,
+     submit disabled: true, --header-offset not set  → old cached main.js
+     after adding ?v=2: scripts ["locales/kk.js?v=2", "locales/ru.js?v=2", "js/i18n.js?v=2", "js/main.js?v=2"],
+     submit disabled: false, --header-offset "89px" (RU, 1024 px)
+T-36 1024x768: ru {header 89, offset 89px}, en {65, 65px}, kk {89, 89px}, en {65, 65px}
+     RU Education: headerBottom 89, sectionTop 97, h2Top 137
+T-34 812x375: navTop 64, navBottom 374, scrollable true, Privacy visible after menu scroll: true,
+     after link: expanded "false", hash "#privacy"; 375x812: scrollWidth 375 in kk, ru, en
+T-35 375x812, keyboard: Enter on menu → focus "About", :focus-visible true, outline "solid 2.4px";
+     Tab → "Education"; Escape → focus on data-testid="menu", expanded "false"
+T-37 form attributes: action null, method null, enctype null, submit disabled false
+     invalid: 3 errors, focus "cf-name"; valid: status "" immediately, full text after 250 ms;
+     second submit: "" immediately, text after 250 ms; console: no messages
+T-38 privacy text ends: kk "… жобаларым, жоспарларым, оқу поштам және GitHub профилім."
+     ru "… проекты, планы, учебная почта и профиль GitHub."  en "… projects, plans, study e-mail address and GitHub profile."
+```

@@ -4,9 +4,9 @@
 |---|---|
 | Date | 2026-12-06 |
 | Version tested | Deployed site https://24b031775.freedev.app (first upload of 2026-12-06), plus `src/` at commit `040dbb2` for the local checks |
-| Test cases | [`tests.csv`](tests.csv): 33 tests (31 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once. T-08 failed against the old AC-09 wording; T-30 re-tests the corrected requirement |
+| Test cases | [`tests.csv`](tests.csv): 39 tests (37 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once. T-08 failed against the old AC-09 wording; T-30 re-tests the corrected requirement |
 | Raw outputs | [`evidence/t6-test-log.md`](evidence/t6-test-log.md); screenshots in [`evidence/screenshots/`](evidence/screenshots/) |
-| Who ran the tests | T-01…T-30 were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app, and I reviewed the outputs. T-31…T-33 (another person, other browsers, real mail program) were done by me; see section 6. |
+| Who ran the tests | T-01…T-30 and the re-tests after the refactoring (T-34…T-39) were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app, and I reviewed the outputs. T-31…T-33 (another person, other browsers, real mail program) were done by me; see section 6. |
 
 ## 1. Automated checks
 
@@ -31,7 +31,7 @@ All scripted browser tests ran on the deployed site, except T-21 and T-22. Those
 | Links | T-09 |
 | Forms | T-10, T-11, T-12, T-13 |
 | Accessibility (keyboard, alt, contrast) | T-16, T-17, T-18 |
-| Browser compatibility | T-28, T-29 (Chromium), T-32 (Safari or phone browser, Firefox) |
+| Browser compatibility | T-28, T-29 (Chromium), T-32 (Safari or phone browser, Firefox), T-39 (browser cache) |
 | Error handling | T-21, T-22, T-23 |
 | Deployed-site checks | T-19, T-24, T-25 and all browser tests above |
 
@@ -43,17 +43,17 @@ All scripted browser tests ran on the deployed site, except T-21 and T-22. Those
 | AC-02 | KK → RU → EN, no untranslated strings | T-02 | PASS |
 | AC-03 | Chosen language is remembered | T-03 | PASS |
 | AC-04 | Name, intro, switcher on the first screen | T-04 | PASS |
-| AC-05 | Education reachable from navigation | T-05 | PASS |
+| AC-05 | Education reachable from navigation | T-05, T-36 | PASS |
 | AC-06 | Subjects with name and description | T-06 | PASS |
 | AC-07 | Plans in the selected language | T-07 | PASS |
 | AC-08 | Project links open HTTPS in a new tab | T-09 | PASS |
 | AC-09 | Hobbies and activities (achievements, if any) | T-08, T-30 | T-08 FAIL against the old wording; requirement corrected (D-02); T-30 **PASS** |
 | AC-10 | Form errors in the current language | T-10, T-11 | PASS |
-| AC-11 | E-mail program opens with prefilled data | T-12, T-33 | PASS |
-| AC-12 | 375 px: no horizontal scroll, menu works | T-14, T-15 | PASS |
-| AC-13 | Keyboard focus, order, skip link | T-16 | PASS |
+| AC-11 | E-mail program opens with prefilled data | T-12, T-33, T-37 | PASS |
+| AC-12 | 375 px: no horizontal scroll, menu works | T-14, T-15, T-34 | PASS |
+| AC-13 | Keyboard focus, order, skip link | T-16, T-35 | PASS |
 | AC-14 | Images have alt text | T-17 | PASS |
-| AC-15 | Privacy statement, no own cookies | T-19, T-20 | **FAIL** on the deployed site (old files, D-01); PASS in `src/` |
+| AC-15 | Privacy statement, no own cookies | T-19, T-20, T-38 | **FAIL** on the deployed site (old files, D-01); PASS in `src/` |
 | AC-16 | Page usable without translation data | T-21, T-22 | PASS |
 | AC-17 | Not-found page with link home | T-23 | PASS |
 
@@ -62,7 +62,7 @@ All scripted browser tests ran on the deployed site, except T-21 and T-22. Those
 | Area | What was checked | Finding |
 |---|---|---|
 | HTTPS | `http://` request, final URL, insecure references (T-24) | Redirects to HTTPS; 0 `http://` references. Certificate is the InfinityFree system-wide one for free subdomains. |
-| Security headers | Response headers of the deployed page (T-25) | `Content-Security-Policy` (same-origin scripts and styles only, `frame-ancestors 'none'`, `object-src 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` are sent. |
+| Security headers | Response headers of the deployed page (T-25) | `Content-Security-Policy` (same-origin scripts and styles only, `frame-ancestors 'none'`, `object-src 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` are sent. After the review (R-06) `src/.htaccess` also sends `Strict-Transport-Security: max-age=86400` and a tighter CSP (`img-src 'self'`, `connect-src 'none'`, `form-action 'none'`); to be confirmed on the deployed site after the upload (P-04). |
 | Input validation | Empty fields, invalid e-mail, 2001-character message, HTML/script in fields (T-10, T-13) | All rejected or treated as text. Text is inserted with `textContent` only; the message leaves the browser only through the visitor's own e-mail program. |
 | Data storage | Cookies and `localStorage` in the browser (T-19) | The site's code stores only `lang` in `localStorage`. The only cookie is `__test` from the hosting anti-bot system (disclosed in `src/`, not yet on the deployed site). No form data is stored or sent to a server. |
 | Secret handling | History scan (T-27); `.gitignore` | No credentials anywhere. Hosting and FTP details are never written to files; `.claude/`, `task/` and `dist/` are ignored. |
@@ -77,11 +77,12 @@ All scripted browser tests ran on the deployed site, except T-21 and T-22. Those
 |---|---|---|---|---|
 | D-01 | T-19 | The deployed site still has the privacy text without the hosting-cookie sentence (`index.html`, `locales/kk.js`, `locales/ru.js` were changed after the first upload). | medium | **Open.** Upload the three files again from `src/` and repeat T-19. |
 | D-02 | T-08 | AC-09 asks for achievements, but none are listed: I did not supply any, and inventing them is forbidden (F-03). | low | **Fixed in the requirements.** I chose to reword FR-07, US-05 and AC-09 to "achievements, if any" (`01_requirements.md` v0.3, change log). The content stays unchanged; T-30 passes. |
-| D-03 | T-29 | Chromium logs a "Mixed Content" warning because the form's `action` is `mailto:` (kept as a no-JavaScript fallback). The form still works. | low | **Open.** Candidate for the refactoring step: remove the `action` fallback, or keep it and record the warning as accepted. |
-| D-04 | T-05, T-15 | At 1024 px the header wraps to two lines in KK and RU (89 px), but `scroll-margin-top` assumes 64 px. Sections reached from the menu start partly under the header; headings stay visible because of section padding. | low | **Open.** Candidate for the refactoring step (e.g. a smaller nav gap or a later breakpoint for the inline nav). |
+| D-03 | T-29 | Chromium logs a "Mixed Content" warning because the form's `action` is `mailto:` (kept as a no-JavaScript fallback). The form still works. | low | **Fixed** in the refactoring (review R-04): no `action`/`method`/`enctype`, button enabled by JavaScript; T-37 shows an empty console. |
+| D-04 | T-05, T-15 | At 1024 px the header wraps to two lines in KK and RU (89 px), but `scroll-margin-top` assumes 64 px. Sections reached from the menu start partly under the header; headings stay visible because of section padding. | low | **Fixed** in the refactoring (review R-05, corrected): `main.js` measures the header into `--header-offset`; T-36. |
 | D-05 | T-22 | If one dictionary fails to load, pressing its button does nothing, with no message. | low | **Accepted.** Files are served from the same host, so this is unlikely; the page stays usable. |
 | D-06 | Implementation check (`ai/exchange-03.md`) | A focused invalid form field could be hidden under the sticky header. | low | **Fixed** before T6 with `scroll-margin-top` on form fields; T-10 shows focus on the field. |
 | D-07 | Deployment check (`ai/exchange-04.md`) | The hosting sets a `__test` cookie that the privacy text did not mention. | medium | **Fixed in `src/`** (privacy text in three languages); deployment pending, see D-01. |
+| D-08 | Refactoring check (T-39) | After `index.html` and `main.js` changed, the browser used the new page with the old cached script, so the Send button stayed disabled. Visitors with a cached copy would see the same after an upload. | medium | **Fixed**: asset links carry a version string (`?v=2`), `check_site.py` accepts it, and `AGENTS.md` says to raise it when an asset changes. |
 
 ## 6. Checks done by me on real devices and with another person
 
@@ -92,7 +93,7 @@ These checks were done by me, not by the AI assistant. I reported the results in
 | P-01 | Manual test with one other person (participant P1), following the protocol below | Works: we went through the protocol together; no problems were found | T-31 |
 | P-02 | Other browsers: Safari or a phone browser, and Firefox | Works | T-32 |
 | P-03 | Real e-mail program (AC-11): send the form on a device with a mail app | Works | T-33 |
-| P-04 | Repeat T-19 after D-01 | **Still pending**: the files will be uploaded once, after the refactoring step | — |
+| P-04 | Repeat T-19, T-25 and T-29 on the deployed site after the upload (D-01, new headers) | **Still pending**: the whole `dist/site.zip` is uploaded once, after the refactoring | — |
 
 ### Protocol for the test with another person (P-01)
 

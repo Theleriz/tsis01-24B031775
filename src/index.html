@@ -7,11 +7,11 @@
   <meta name="description" content="Personal website of Zhanat Rishat, a 3rd-year Information Systems student at KBTU: education, subjects, projects and plans." data-i18n-attr="content:meta.description">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="locales/kk.js" defer></script>
-  <script src="locales/ru.js" defer></script>
-  <script src="js/i18n.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="locales/kk.js?v=2" defer></script>
+  <script src="locales/ru.js?v=2" defer></script>
+  <script src="js/i18n.js?v=2" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -34,9 +34,9 @@
       </nav>
 
       <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.group">
-        <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
-        <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
-        <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="KK — Қазақша" aria-pressed="false">KK</button>
+        <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="RU — Русский" aria-pressed="false">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
       </div>
 
       <button type="button" class="menu-toggle" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
@@ -167,7 +167,7 @@
       <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
       <p class="section-intro" data-i18n="contact.intro">Write to me through the form or directly by e-mail.</p>
       <div class="contact-grid">
-        <form class="contact-form" id="contact-form" action="mailto:r_zhanat@kbtu.kz" method="post" enctype="text/plain" novalidate data-recipient="r_zhanat@kbtu.kz" data-subject="Message from the personal website" data-i18n-attr="data-subject:contact.subject">
+        <form class="contact-form" id="contact-form" novalidate data-recipient="r_zhanat@kbtu.kz" data-subject="Message from the personal website" data-i18n-attr="data-subject:contact.subject">
           <div class="field">
             <label for="cf-name" data-i18n="contact.name">Your name</label>
             <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
@@ -183,7 +183,7 @@
             <textarea id="cf-message" name="message" rows="5" maxlength="2000" required></textarea>
             <p class="field-error" id="cf-message-error" data-i18n="contact.errorMessage" hidden>Please write a message (up to 2000 characters).</p>
           </div>
-          <button class="btn btn-primary" type="submit" data-i18n="contact.send">Send</button>
+          <button class="btn btn-primary" type="submit" disabled data-i18n="contact.send">Send</button>
           <p class="form-note" data-i18n="contact.note">The form does not store or send your data: it only opens your own e-mail program.</p>
           <p class="form-status" id="cf-status" role="status"></p>
           <span id="cf-success-text" data-i18n="contact.success" hidden>Your e-mail program has been opened. If nothing happened, write to r_zhanat@kbtu.kz.</span>
@@ -203,7 +203,7 @@
 
     <section class="section" id="privacy" data-section="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
-      <p class="privacy-text" data-i18n="privacy.text">This website is a personal study project. It does not use analytics or any tracking, and its own code sets no cookies. The free hosting provider (InfinityFree) sets one technical cookie (__test) for its protection against bots; this site does not use it. Your language choice is saved only in your browser (localStorage). The contact form does not store or send your data: it only opens your own e-mail program with your message. The personal information shown here is limited to what I chose to publish.</p>
+      <p class="privacy-text" data-i18n="privacy.text">This website is a personal study project. It does not use analytics or any tracking, and its own code sets no cookies. The free hosting provider (InfinityFree) sets one technical cookie (__test) for its protection against bots; this site does not use it. Your language choice is saved only in your browser (localStorage). The contact form does not store or send your data: it only opens your own e-mail program with your message. The personal information shown here is limited to what I chose to publish: my name, university, major and year of study, previous school, completed subjects, hobbies and activities, projects, plans, study e-mail address and GitHub profile.</p>
     </section>
 
   </main>
