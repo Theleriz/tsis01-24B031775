@@ -1,0 +1,23 @@
+# Personal website of Zhanat Rishat - Apache settings for InfinityFree
+
+# Always use HTTPS (works behind the hosting proxy as well)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Friendly not-found page
+ErrorDocument 404 /404.html
+
+# UTF-8 for all text files, no directory listings
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+Options -Indexes
+
+# Security headers (skipped automatically if the module is not available)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; object-src 'none'"
+</IfModule>
