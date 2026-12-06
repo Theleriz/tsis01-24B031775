@@ -8,3 +8,6 @@ task/
 Thumbs.db
 .DS_Store
 __pycache__/
+
+# Upload archive (built from src/)
+dist/

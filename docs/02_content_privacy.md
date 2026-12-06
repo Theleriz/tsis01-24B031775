@@ -112,7 +112,9 @@ Permissions from other people: none needed at present — no other person is nam
 
 > This website is a personal study project. It does not use analytics or any tracking, and its own code sets no cookies. Your language choice is saved only in your browser (localStorage). The contact form does not store or send your data: it only opens your own e-mail program with your message. The personal information shown here is limited to what I chose to publish.
 >
-> (If, after deployment, the hosting provider's anti-bot cookie is observed, one sentence about it is added here.)
+> The free hosting provider (InfinityFree) sets one technical cookie (`__test`) for its protection against bots; this site does not use it.
+>
+> (Sentence added on 2026-12-06 after the cookie was observed on the deployed site.)
 
 The Russian and Kazakh versions are written and reviewed by me before release.
 
