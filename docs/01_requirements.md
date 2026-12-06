@@ -1,6 +1,6 @@
 # T1. Requirements baseline and Agile plan
 
-Version: 0.2 (draft for Checkpoint #01 — Requirements approval)
+Version: 0.3 (AC-09 reworded after testing in T6)
 Date: 2026-12-05
 Machine-readable list: [`requirements.csv`](requirements.csv) — this document and the CSV must say the same thing.
 
@@ -18,7 +18,7 @@ AI-assisted (vibe-coding) workflow.
 | Course instructor / grader | Check that all required content is present, truthful and available in kk / ru / en; verify the engineering evidence. |
 | Internship recruiters and potential employers | Quickly understand my major, skills and projects; open project links; contact me. |
 | Classmates and project collaborators | See my interests and projects; find a professional contact link. |
-| Admission committees / scholarship programmes (future study) | Read my education history, achievements and study plans. |
+| Admission committees / scholarship programmes (future study) | Read my education history, achievements (if any) and study plans. |
 | Any visitor on a phone | Read everything on a small screen without horizontal scrolling. |
 | Visitors using a keyboard or screen reader | Navigate and read every section without a mouse. |
 
@@ -71,7 +71,7 @@ AI-assisted (vibe-coding) workflow.
 | FR-04 | The intro block (`data-section="intro"`) shows my name, a short introduction and my current status as a KBTU student. | high | 1 |
 | FR-05 | The education block (`data-section="education"`) shows KBTU, my major and my previous high school. | high | 1 |
 | FR-06 | The subjects block (`data-section="subjects"`) lists completed subjects or a selected learning portfolio, each with an accurate short description. | high | 1 |
-| FR-07 | The activities block (`data-section="activities"`) presents hobbies, achievements and extracurricular activities. | high | 1 |
+| FR-07 | The activities block (`data-section="activities"`) presents hobbies and extracurricular activities, and achievements only when real ones exist (none are invented). | high | 1 |
 | FR-08 | The projects block (`data-section="projects"`) presents projects or evidence of skills; external links are included only when safe to publish and open over HTTPS. | high | 1 |
 | FR-09 | The plans block (`data-section="plans"`) describes future study or career plans. | high | 1 |
 | FR-10 | The contact block (`data-section="contact"`) offers professional links and a form (name, e-mail, message) with client-side validation; a valid form opens the visitor's e-mail client with a prefilled message; nothing is stored or sent to a server. | high | 2 |
@@ -110,9 +110,9 @@ AI-assisted (vibe-coding) workflow.
 - **AC-06** Given the subjects block, When I read it in any language, Then every listed subject has a name and a short accurate description in that language.
 - **AC-07** Given the plans block, When I open it, Then I see the student's future study or career plans in the selected language.
 
-**US-05** (FR-07, FR-08) — As a recruiter, I want to see projects, achievements and activities with working links so that I can assess the student's skills.
+**US-05** (FR-07, FR-08) — As a recruiter, I want to see projects and activities (and achievements, if any) with working links so that I can assess the student's skills.
 - **AC-08** Given the projects block, When I activate a project link, Then it opens an HTTPS page in a new tab and no link returns an error.
-- **AC-09** Given the activities block, When I open it, Then hobbies, achievements and extracurricular activities are listed in the selected language.
+- **AC-09** Given the activities block, When I open it, Then hobbies and extracurricular activities (and achievements, if any) are listed in the selected language, and no achievement is shown that the student did not supply.
 
 **US-06** (FR-10) — As a visitor, I want to contact the student through a simple form so that I can reach them without seeing private details like a phone number.
 - **AC-10** Given the contact form with an empty name or an invalid e-mail, When I press Send, Then an error message in the current language appears next to each invalid field and nothing is sent.
@@ -178,5 +178,6 @@ Priority uses MoSCoW (Must / Should / Could). Iteration 1 delivers a working, de
 |---|---|---|---|
 | 2026-12-05 | 0.1 | Initial requirements baseline drafted with an AI assistant (Claude Code) from the assignment slides and the Submission Guide. | Start of T1. |
 | 2026-12-06 | 0.2 | FR-12 and AC-12: language buttons stay visible on mobile instead of being hidden in the menu. AC-15: privacy check limited to cookies set by the site's own code; hosting cookies are disclosed; the language choice in localStorage is mentioned. | Design work in T3: one-tap language switching on phones (AC-04); InfinityFree's free plan may set its own anti-bot cookie that the site cannot control. |
+| 2026-12-06 | 0.3 | FR-07, US-05 and AC-09: achievements are listed only if real ones exist ("if any"); the audience row is reworded to match. | Test T-08 in T6 failed: the old AC-09 required achievements, but I have none to report and the content rules forbid inventing them (F-03 in `02_content_privacy.md`). The requirement, not the content, was wrong. |
 
 Changes after each teacher supervision checkpoint are recorded here and in `08_checkpoints.md` only when the checkpoint actually took place.

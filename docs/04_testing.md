@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-12-06 |
 | Version tested | Deployed site https://24b031775.freedev.app (first upload of 2026-12-06), plus `src/` at commit `040dbb2` for the local checks |
-| Test cases | [`tests.csv`](tests.csv): 29 tests (27 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once |
+| Test cases | [`tests.csv`](tests.csv): 30 tests (28 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once. T-08 failed against the old AC-09 wording; T-30 re-tests the corrected requirement |
 | Raw outputs | [`evidence/t6-test-log.md`](evidence/t6-test-log.md); screenshots in [`evidence/screenshots/`](evidence/screenshots/) |
 | Who ran the tests | The tests were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app. I reviewed the outputs. The test with another person and the checks on other browsers are still to do; see "Pending". |
 
@@ -26,7 +26,7 @@ All browser tests ran on the deployed site, except T-21 and T-22. Those two need
 | Category required by the task | Tests |
 |---|---|
 | Navigation | T-04, T-05 |
-| Three-language switching | T-01, T-02, T-03 (and every content test in KK, RU, EN) |
+| Three-language switching | T-01, T-02, T-03 (and every content test in KK, RU, EN: T-06, T-07, T-08, T-30) |
 | Responsive layouts (375 px and desktop) | T-14, T-15 |
 | Links | T-09 |
 | Forms | T-10, T-11, T-12, T-13 |
@@ -47,7 +47,7 @@ All browser tests ran on the deployed site, except T-21 and T-22. Those two need
 | AC-06 | Subjects with name and description | T-06 | PASS |
 | AC-07 | Plans in the selected language | T-07 | PASS |
 | AC-08 | Project links open HTTPS in a new tab | T-09 | PASS |
-| AC-09 | Hobbies, achievements, activities | T-08 | **FAIL** (no achievements; see D-02) |
+| AC-09 | Hobbies and activities (achievements, if any) | T-08, T-30 | T-08 FAIL against the old wording; requirement corrected (D-02); T-30 **PASS** |
 | AC-10 | Form errors in the current language | T-10, T-11 | PASS |
 | AC-11 | E-mail program opens with prefilled data | T-12 | PASS for the hand-off; mail window pending (P-03) |
 | AC-12 | 375 px: no horizontal scroll, menu works | T-14, T-15 | PASS |
@@ -76,7 +76,7 @@ All browser tests ran on the deployed site, except T-21 and T-22. Those two need
 | ID | Found by | Defect | Severity | Status / correction |
 |---|---|---|---|---|
 | D-01 | T-19 | The deployed site still has the privacy text without the hosting-cookie sentence (`index.html`, `locales/kk.js`, `locales/ru.js` were changed after the first upload). | medium | **Open.** Upload the three files again from `src/` and repeat T-19. |
-| D-02 | T-08 | AC-09 asks for achievements, but none are listed: I did not supply any, and inventing them is forbidden (F-03). | low | **Open: owner decision.** Either reword FR-07 / AC-09 to "achievements, if any" (with a change-log entry), or add a real achievement. |
+| D-02 | T-08 | AC-09 asks for achievements, but none are listed: I did not supply any, and inventing them is forbidden (F-03). | low | **Fixed in the requirements.** I chose to reword FR-07, US-05 and AC-09 to "achievements, if any" (`01_requirements.md` v0.3, change log). The content stays unchanged; T-30 passes. |
 | D-03 | T-29 | Chromium logs a "Mixed Content" warning because the form's `action` is `mailto:` (kept as a no-JavaScript fallback). The form still works. | low | **Open.** Candidate for the refactoring step: remove the `action` fallback, or keep it and record the warning as accepted. |
 | D-04 | T-05, T-15 | At 1024 px the header wraps to two lines in KK and RU (89 px), but `scroll-margin-top` assumes 64 px. Sections reached from the menu start partly under the header; headings stay visible because of section padding. | low | **Open.** Candidate for the refactoring step (e.g. a smaller nav gap or a later breakpoint for the inline nav). |
 | D-05 | T-22 | If one dictionary fails to load, pressing its button does nothing, with no message. | low | **Accepted.** Files are served from the same host, so this is unlikely; the page stays usable. |

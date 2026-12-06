@@ -5,7 +5,7 @@ FR-03,FR,,"The selected language is remembered in local storage and applied on t
 FR-04,FR,,"The intro block (data-section intro) shows my name, a short introduction and my current status as a KBTU student",high,1
 FR-05,FR,,"The education block (data-section education) shows KBTU, my major and my previous high school",high,1
 FR-06,FR,,"The subjects block (data-section subjects) lists completed subjects or a selected learning portfolio, each with an accurate short description",high,1
-FR-07,FR,,"The activities block (data-section activities) presents hobbies, achievements and extracurricular activities",high,1
+FR-07,FR,,"The activities block (data-section activities) presents hobbies and extracurricular activities, and achievements only when real ones exist (none are invented)",high,1
 FR-08,FR,,"The projects block (data-section projects) presents projects or evidence of skills; external links are included only when safe to publish and open over HTTPS",high,1
 FR-09,FR,,"The plans block (data-section plans) describes future study or career plans",high,1
 FR-10,FR,,"The contact block (data-section contact) offers professional links and a form (name, e-mail, message) with client-side validation; a valid form opens the visitor's e-mail client with a prefilled message; nothing is stored or sent to a server",high,2
@@ -32,9 +32,9 @@ AC-05,AC,US-03,"Given the navigation menu, When I select Education, Then I reach
 US-04,US,FR-06,"As an instructor I want to see completed subjects and future plans so that I can understand the student's learning path",high,1
 AC-06,AC,US-04,"Given the subjects block, When I read it in any language, Then every listed subject has a name and a short accurate description in that language",high,1
 AC-07,AC,US-04,"Given the plans block, When I open it, Then I see the student's future study or career plans in the selected language",high,1
-US-05,US,FR-08,"As a recruiter I want to see projects, achievements and activities with working links so that I can assess the student's skills",high,1
+US-05,US,FR-08,"As a recruiter I want to see projects and activities (and achievements, if any) with working links so that I can assess the student's skills",high,1
 AC-08,AC,US-05,"Given the projects block, When I activate a project link, Then it opens an HTTPS page in a new tab and no link returns an error",high,1
-AC-09,AC,US-05,"Given the activities block, When I open it, Then hobbies, achievements and extracurricular activities are listed in the selected language",high,1
+AC-09,AC,US-05,"Given the activities block, When I open it, Then hobbies and extracurricular activities (and achievements, if any) are listed in the selected language, and no achievement is shown that the student did not supply",high,1
 US-06,US,FR-10,"As a visitor I want to contact the student through a simple form so that I can reach them without seeing private details like a phone number",high,2
 AC-10,AC,US-06,"Given the contact form with an empty name or an invalid e-mail, When I press Send, Then an error message in the current language appears next to each invalid field and nothing is sent",high,2
 AC-11,AC,US-06,"Given all fields are valid, When I press Send, Then my e-mail client opens with the recipient, subject and my message prefilled",high,2

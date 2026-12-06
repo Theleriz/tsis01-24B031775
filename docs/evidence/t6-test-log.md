@@ -47,6 +47,18 @@ ru: { subjects: "6 cards, all filled=true", plans: 106 chars, activities: 6 item
 
 The activities block contains 3 hobbies and 3 activities beyond studies. It has no achievements list: no awards were supplied (F-03 in `docs/02_content_privacy.md`).
 
+## T-30 — activities after AC-09 was reworded (deployed)
+
+```
+kk: groups ["Хобби", "Оқудан тыс"], 6 items: Гитарада ойнау; Бокс — досыммен бірге жаттығамын; Жаяу саяхат (хайкинг);
+    ҚазҰУ зертханасындағы жұмыс; Іс-шараларда волонтерлік; ҚБТУ студенттерінің зерттеу жобасына қатысу (OpenCapClone)
+ru: groups ["Хобби", "Вне учёбы"], 6 items: Игра на гитаре; Бокс — тренируюсь вместе с другом; Походы (хайкинг);
+    Работа в лаборатории КазНУ; Волонтёрство на мероприятиях; Участие в студенческом исследовательском проекте КБТУ (OpenCapClone)
+en: groups ["Hobbies", "Beyond studies"], 6 items: Playing the guitar; Boxing — I train together with a friend; Hiking;
+    Work in a laboratory at KazNU; Volunteering at events; Taking part in a KBTU student research project (OpenCapClone)
+award/prize words (EN, RU, KK) in the block: false
+```
+
 ## T-10 … T-13 — contact form (deployed)
 
 Input: name and message empty, e-mail `not-an-email`, then Send.
