@@ -41,7 +41,7 @@ Performed with the AI assistant (Claude Code) in its built-in browser and with `
 | L-01 | InfinityFree anti-bot check: the first response is a JavaScript page (`aes.js`) that sets the `__test` cookie and reloads. | Visitors must allow JavaScript and cookies to open the site; command-line clients without a browser User-Agent get the connection closed, and with one they receive only the challenge page. Automated checks must use a real browser. | Disclosed in the privacy statement in all three languages; listed in `04_Demo.txt`. |
 | L-02 | The `__test` cookie is set by the host, not by the site. | AC-15 is checked as "no cookies set by the site's own code". | Privacy text updated on 2026-12-06 after the cookie was observed. |
 | L-03 | Free hosting has no uptime guarantee; the dashboard showed a notice about unreachable IP addresses on the platform. | The site can be temporarily unavailable. | Full source is kept in the public GitHub repository for recovery. |
-| L-04 | Contact form uses `mailto:`. | Visitors without a configured e-mail program cannot send the form directly. | The e-mail address is shown as text next to the form. |
+| L-04 | Contact form uses `mailto:`. | Visitors without a configured e-mail program cannot send the form directly. A message close to the 2000-character limit in Kazakh or Russian becomes a mailto link of about 12 000 characters, which some mail programs may shorten (review finding R-08). | The e-mail address is shown as text next to the form. |
 
 ## Change after first deployment
 
