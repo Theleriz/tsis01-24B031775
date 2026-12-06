@@ -2,7 +2,7 @@
 
 A personal website in **Kazakh, Russian and English** about my studies at KBTU (Information Systems, 3rd year), completed subjects, activities, projects and plans. Built for TSIS #01 of the Software Engineering course through a documented AI-assisted (vibe-coding) workflow.
 
-- Live site: *added after deployment* (InfinityFree subdomain, HTTPS)
+- Live site: https://24b031775.freedev.app (InfinityFree free subdomain, HTTPS)
 - Release graded: tag `v1.0`
 - AI tool: Claude Code (Claude desktop app), model Claude Opus 5.5 — see [`ai/`](ai/)
 

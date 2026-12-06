@@ -1,0 +1,23 @@
+{
+  "student_id": "24B031775",
+  "full_name": "Zhanat Rishat",
+  "group": "Tue, 16 - 19",
+  "site_url": "https://24b031775.freedev.app",
+  "repo_url": "https://github.com/Theleriz/tsis01-24B031775",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude Code (Anthropic)",
+  "vibe_project_url": "https://github.com/Theleriz/tsis01-24B031775",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "InfinityFree shows a JavaScript anti-bot check before the site and sets its own __test cookie, so JavaScript and cookies must be enabled; command-line tools cannot open the site",
+    "Free hosting has no uptime guarantee",
+    "The contact form does not send messages itself: it opens the visitor's own e-mail program (mailto), and very long Kazakh or Russian messages create long mailto links that some e-mail programs may shorten",
+    "Without JavaScript only English is shown and the mobile menu button does not open the menu; all blocks stay reachable by scrolling",
+    "Automated browser tests ran in Chromium; Safari, Firefox and a real phone were checked manually by the owner without recording versions"
+  ]
+}

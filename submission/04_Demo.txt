@@ -1,0 +1,9 @@
+URL: https://24b031775.freedev.app
+Commit: v1.0 (the full 40-character SHA of the v1.0 tag is given in the submission form)
+Test credentials: not required (the site has no login)
+Known limitations:
+- InfinityFree shows a JavaScript anti-bot check before the site and sets its own __test cookie, so JavaScript and cookies must be enabled; command-line tools cannot open the site.
+- Free hosting has no uptime guarantee.
+- The contact form does not send messages itself: it opens the visitor's own e-mail program (mailto), and very long Kazakh or Russian messages create long mailto links that some e-mail programs may shorten.
+- Without JavaScript only English is shown and the mobile menu button does not open the menu; all blocks stay reachable by scrolling.
+- Automated browser tests ran in Chromium; Safari, Firefox and a real phone were checked manually by the owner without recording versions.

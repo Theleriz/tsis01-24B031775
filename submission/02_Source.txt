@@ -1,0 +1,19 @@
+Repository (complete source, README, AGENTS, diagram sources, license information):
+https://github.com/Theleriz/tsis01-24B031775
+
+Graded release: tag v1.0
+https://github.com/Theleriz/tsis01-24B031775/tree/v1.0
+
+Vibe-coding platform: Claude Code (Anthropic), Claude desktop app, Code tab; model Claude Opus 5.5 (claude-opus-5-5).
+Vibe-coding project link: https://github.com/Theleriz/tsis01-24B031775
+Claude Code has no separate public project page: it works directly in the local copy of this repository, and every change it made is in the commit history. The recorded AI exchanges are in ai/exchange-01.md ... ai/exchange-07.md.
+
+Where to find things in the repository:
+- README.md: scope, features, structure, commands, acceptance criteria
+- AGENTS.md: instructions and conventions for AI coding agents
+- LICENSES.md: owner and license of all content; no third-party assets are used
+- src/: website files exactly as uploaded to htdocs
+- docs/diagrams/: Mermaid sources (sitemap, two sequence diagrams, component diagram) and wireframes
+- tests/check_site.py: automated static checks
+
+Public website: https://24b031775.freedev.app
