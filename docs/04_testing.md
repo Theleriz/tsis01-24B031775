@@ -83,6 +83,7 @@ All scripted browser tests ran on the deployed site, except T-21 and T-22. Those
 | D-06 | Implementation check (`ai/exchange-03.md`) | A focused invalid form field could be hidden under the sticky header. | low | **Fixed** before T6 with `scroll-margin-top` on form fields; T-10 shows focus on the field. |
 | D-07 | Deployment check (`ai/exchange-04.md`) | The hosting sets a `__test` cookie that the privacy text did not mention. | medium | **Fixed** (privacy text in three languages), deployed with the second upload; T-40. |
 | D-08 | Refactoring check (T-39) | After `index.html` and `main.js` changed, the browser used the new page with the old cached script, so the Send button stayed disabled. Visitors with a cached copy would see the same after an upload. | medium | **Fixed**: asset links carry a version string (`?v=2`), `check_site.py` accepts it, and `AGENTS.md` says to raise it when an asset changes. |
+| D-09 | Polish-pass check (T-44) | On screens 640 px and wider the 404 page had no top padding: `.container { padding: 0 1.5rem }` in the media query overrode `.not-found`. | low | **Fixed** with the selector `.container.not-found` (`docs/03_design.md` §7.1). |
 
 ## 6. Checks done by me on real devices and with another person
 

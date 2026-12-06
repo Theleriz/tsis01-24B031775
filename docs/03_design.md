@@ -1,6 +1,6 @@
 # T3. Software design
 
-Version: 0.2 (updated after the agentic review, R-12)
+Version: 0.3 (visual polish pass, CSS only)
 Date: 2026-12-06
 Inputs: [01_requirements.md](01_requirements.md), [02_content_privacy.md](02_content_privacy.md)
 
@@ -102,6 +102,18 @@ Hosting limitation to verify after deployment: InfinityFree's free plan uses its
 - Mobile-first CSS with one breakpoint at 900 px; flexible grids so that longer Kazakh and Russian words wrap instead of overflowing (NFR-01).
 - Subtle fade-in of blocks on scroll; content is visible by default and animation is added only by JavaScript and switched off under `prefers-reduced-motion`.
 
+### 7.1 Visual polish pass (v0.3, CSS only)
+
+After the launch I asked the assistant to remove typical "AI template" patterns from the design (`ai/exchange-09.md`). Only `css/style.css` changed (plus the `?v=4` version strings); no text, markup or behaviour changed.
+
+- **One accent, used for meaning.** Teal now marks only the primary button, the chosen language, the current place of study and the project in progress. Timeline labels, list bullets, status labels and the eyebrow use the neutral ramp (`--muted`, `--faint`, `--raised`).
+- **Type.** Headings at weight 500 (the name at 600) instead of 700; hierarchy comes from size. The uppercase, letter-spaced eyebrow is now plain sentence case in the muted colour.
+- **Shapes.** Buttons and fields use a 10 px control radius instead of full pills; the project status is a small dot and text instead of a pill badge.
+- **Subjects** are a numbered, ruled list (CSS counter, `01`…`06`) instead of six identical cards with shadows. Projects remain cards and are the one detailed block.
+- **Signature.** The KK · RU · EN buttons are styled as small monospace keys.
+- **Rhythm and motion.** Spacing values moved to a 4 px grid (0.25 rem steps); one easing curve `cubic-bezier(0.22, 1, 0.36, 1)` for hovers and the reveal, which now rises 8 px instead of 14 px. Transitions name their properties (no `all`).
+- **Bug fixed on the way:** on screens ≥ 640 px the 404 page had no top padding, because `.container` in the media query overrode `.not-found` (D-09).
+
 ## 8. Design decisions and trade-offs
 
 | ID | Decision | Alternatives considered | Why this one | Trade-off accepted |
@@ -141,3 +153,4 @@ Hosting limitation to verify after deployment: InfinityFree's free plan uses its
 |---|---|---|
 | 2026-12-06 | 0.1 | Architecture, structure, navigation, language switching, storage, hosting configuration, five design decisions and diagrams drafted with an AI assistant (Claude Code). Requirements AC-12 and AC-15 refined as a result (see 01_requirements.md change log). |
 | 2026-12-06 | 0.2 | Brought in line with the code after the agentic review (`docs/05_ai_review.md`, R-12): intro uses `<h1>`, `.tags` class, form checks by script, example key, menu focus. Added the menu scroll (R-01), focus on opening (R-02), measured header offset (R-05), form without `action` (R-04) and the HSTS/CSP changes (R-06). |
+| 2026-12-06 | 0.3 | Visual polish pass (§7.1): accent only where it means something, weights 500, no uppercase labels or pills, subjects as a numbered list, language keys, 4 px spacing grid, one easing curve; 404 padding fix (D-09). CSS only. |

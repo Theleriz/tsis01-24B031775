@@ -238,3 +238,17 @@ page:   scripts [locales/kk.js?v=3, locales/ru.js?v=3, js/i18n.js?v=3, js/main.j
 812x375: menu bottom 374, scrollable, Privacy reachable
 http://24b031775.freedev.app/no-such-page-t6 → https://…/no-such-page-t6, HTTP 404, stylesheet /css/style.css?v=3 applied, 3 links to "/"
 ```
+
+## T-43, T-44 — local re-tests after the CSS polish pass (?v=4)
+
+```
+375x812, http://localhost:8137/?r=5
+kk/ru/en: scrollWidth 375 = clientWidth 375, html lang kk/ru/en, header 65 px
+RU: menu button → aria-expanded true, document.activeElement "Обо мне"
+empty form → Send: disabled=false, 3 field errors visible, 3 aria-invalid, focus #cf-name
+console (errors only): no messages
+1280x800 EN: hero, numbered subjects 01…06, project cards, form – visual check by screenshot
+1024x768 RU: header 89 px, --header-offset 89px, scrollWidth 1009 = clientWidth 1009
+/404.html at 660 px: padding-top was 0 (D-09); after the fix (.container.not-found) padding-top 64px
+python tests/check_site.py → 0 failure(s)
+```
