@@ -1,0 +1,50 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Every main page shows a language switcher with KK, RU and EN buttons (data-testid lang-kk, lang-ru, lang-en)",high,1
+FR-02,FR,,"Selecting a language changes all visible text, navigation labels, buttons, form labels, validation messages, alt texts, title, meta description and the html lang attribute (kk, ru, en) without a full page reload",high,1
+FR-03,FR,,"The selected language is remembered in local storage and applied on the next visit; on a first visit the browser language is used if it is kk, ru or en, otherwise English",medium,2
+FR-04,FR,,"The intro block (data-section intro) shows my name, a short introduction and my current status as a KBTU student",high,1
+FR-05,FR,,"The education block (data-section education) shows KBTU, my major and my previous high school",high,1
+FR-06,FR,,"The subjects block (data-section subjects) lists completed subjects or a selected learning portfolio, each with an accurate short description",high,1
+FR-07,FR,,"The activities block (data-section activities) presents hobbies, achievements and extracurricular activities",high,1
+FR-08,FR,,"The projects block (data-section projects) presents projects or evidence of skills; external links are included only when safe to publish and open over HTTPS",high,1
+FR-09,FR,,"The plans block (data-section plans) describes future study or career plans",high,1
+FR-10,FR,,"The contact block (data-section contact) offers professional links and a form (name, e-mail, message) with client-side validation; a valid form opens the visitor's e-mail client with a prefilled message; nothing is stored or sent to a server",high,2
+FR-11,FR,,"The privacy block (data-section privacy) states what personal data is published, that no cookies or trackers are used and that form data is not stored",medium,2
+FR-12,FR,,"A main navigation menu links to every content block; on narrow screens the links collapse behind a menu button (data-testid menu) while the language switcher stays visible",high,1
+FR-13,FR,,"If translations fail to load the page still shows complete content in the default language, and a missing page shows a friendly not-found page with a link back to the home page",medium,2
+NFR-01,NFR,,"Responsiveness: the layout works from 320 px to 1920 px width; at 375 px there is no horizontal scrolling and text is readable without zooming",high,1
+NFR-02,NFR,,"Usability: any content block is reachable in at most two clicks or taps from anywhere on the site; switching language takes one click and keeps the visitor on the same block",medium,2
+NFR-03,NFR,,"Accessibility: target WCAG 2.1 AA - semantic landmarks and headings, alt text on every image, text contrast at least 4.5:1, visible keyboard focus, full keyboard operation, a skip link, animations disabled under prefers-reduced-motion; Lighthouse Accessibility score at least 90",high,2
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, ID numbers, documents or private photos are published or committed; no cookies, analytics or third-party trackers; contact-form data never leaves the visitor's device except through their own e-mail client",high,1
+NFR-05,NFR,,"Security: the site is served only over HTTPS with no http:// assets; no secrets in the repository or its history; form input is validated and length-limited; dynamic text is inserted as text, never as HTML",high,1
+NFR-06,NFR,,"Performance: Lighthouse Performance score at least 85 on mobile; total transfer size of the home page at most 1.5 MB; images are compressed and below-the-fold images are lazy-loaded",medium,2
+NFR-07,NFR,,"Maintainability: content is separated from presentation - all translatable strings in one place per language, styles in CSS files, behaviour in JS files; no unused code or placeholder text; README.md and AGENTS.md describe structure, commands and conventions",medium,1
+NFR-08,NFR,,"Compatibility: the site works in the current versions of Chrome, Firefox, Edge and Safari on desktop and mobile",medium,2
+NFR-09,NFR,,"Localisation: all files are UTF-8; Kazakh letters and Cyrillic text display correctly on the deployed site",high,1
+US-01,US,FR-01,"As a Kazakh-, Russian- or English-speaking visitor I want to switch the site to my language so that I can read all content comfortably",high,1
+AC-01,AC,US-01,"Given any main page in English, When I press KK, Then all visible text, the page title and the meta description are in Kazakh and html lang is kk",high,1
+AC-02,AC,US-01,"Given the site in Kazakh, When I press RU and then EN, Then the whole page switches to Russian (lang ru) and then to English (lang en) with no untranslated strings",high,1
+US-02,US,FR-03,"As a returning visitor I want the site to remember my language so that I do not have to choose it again",medium,2
+AC-03,AC,US-02,"Given I selected RU and closed the tab, When I open the site again, Then it opens in Russian",medium,2
+US-03,US,FR-05,"As an instructor or admission committee member I want to see who the student is and where they study so that I can check the required facts quickly",high,1
+AC-04,AC,US-03,"Given I open the home page, When it loads, Then I see the student's name, a short introduction and the language switcher without scrolling",high,1
+AC-05,AC,US-03,"Given the navigation menu, When I select Education, Then I reach a block showing KBTU, the major and the previous high school",high,1
+US-04,US,FR-06,"As an instructor I want to see completed subjects and future plans so that I can understand the student's learning path",high,1
+AC-06,AC,US-04,"Given the subjects block, When I read it in any language, Then every listed subject has a name and a short accurate description in that language",high,1
+AC-07,AC,US-04,"Given the plans block, When I open it, Then I see the student's future study or career plans in the selected language",high,1
+US-05,US,FR-08,"As a recruiter I want to see projects, achievements and activities with working links so that I can assess the student's skills",high,1
+AC-08,AC,US-05,"Given the projects block, When I activate a project link, Then it opens an HTTPS page in a new tab and no link returns an error",high,1
+AC-09,AC,US-05,"Given the activities block, When I open it, Then hobbies, achievements and extracurricular activities are listed in the selected language",high,1
+US-06,US,FR-10,"As a visitor I want to contact the student through a simple form so that I can reach them without seeing private details like a phone number",high,2
+AC-10,AC,US-06,"Given the contact form with an empty name or an invalid e-mail, When I press Send, Then an error message in the current language appears next to each invalid field and nothing is sent",high,2
+AC-11,AC,US-06,"Given all fields are valid, When I press Send, Then my e-mail client opens with the recipient, subject and my message prefilled",high,2
+US-07,US,FR-12,"As a mobile visitor I want the site to fit my phone so that I can read and navigate it easily",high,1
+AC-12,AC,US-07,"Given a 375 px wide screen, When I open and scroll the site, Then there is no horizontal scrolling, the language buttons stay visible in the header and the menu button reveals the navigation",high,1
+US-08,US,NFR-03,"As a keyboard or screen-reader user I want accessible navigation so that I can use the whole site without a mouse",high,2
+AC-13,AC,US-08,"Given I use only the keyboard, When I press Tab through the page, Then every link, button and form field receives a visible focus in a logical order and a skip link to the main content is available",high,2
+AC-14,AC,US-08,"Given any image on the site, When I inspect it, Then it has meaningful alt text in the current language (or empty alt if purely decorative)",high,2
+US-09,US,FR-11,"As a privacy-conscious visitor I want to know what data the site collects so that I can trust it",medium,2
+AC-15,AC,US-09,"Given the privacy block, When I read it, Then it states that the site uses no tracking or analytics, stores only the language choice in the browser and does not store form data, and the browser developer tools show no cookies set by the site's own code (any hosting cookie is disclosed)",medium,2
+US-10,US,FR-13,"As a visitor on a poor connection or a wrong URL I want the site to fail gracefully so that I never see a blank or broken page",medium,2
+AC-16,AC,US-10,"Given the translation data cannot be loaded, When the page opens, Then all content is shown in the default language and the page remains usable",medium,2
+AC-17,AC,US-10,"Given a non-existent URL on the site, When I open it, Then a not-found page with a link to the home page is shown",medium,2

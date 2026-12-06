@@ -1,0 +1,10 @@
+# Course materials (not part of the submission)
+task/
+
+# Local tool settings
+.claude/
+
+# OS / editor files
+Thumbs.db
+.DS_Store
+__pycache__/
