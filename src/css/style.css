@@ -239,21 +239,31 @@ main { outline: none; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
-/* Hero globe (js/globe.js): a dotted Earth with one marker on Almaty. Shown only when the
-   script has run, so without JavaScript there is no empty box. Decorative: aria-hidden. */
+/* Hero globe (js/globe.js): a dotted Earth with one marker on Almaty, drawn as a background
+   layer that rises from the bottom of the intro and fades out. Shown only when the script has
+   run, so without JavaScript nothing changes. Decorative: aria-hidden, no pointer events. */
+.intro { position: relative; isolation: isolate; overflow: hidden; }
+.intro > * { position: relative; z-index: 1; }
 .hero-globe { display: none; }
-.hero-globe.is-ready {
+.intro .hero-globe.is-ready {
   display: block;
-  width: 100%;
-  max-width: 17rem;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  margin-top: 2.5rem;
-  animation: globe-in 0.5s var(--ease) both;
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: -13rem;
+  width: 26rem;
+  height: 26rem;
+  margin-left: -13rem;
+  opacity: 0.55;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
+  animation: globe-in 0.6s var(--ease) both;
 }
-@keyframes globe-in { from { opacity: 0; } to { opacity: 1; } }
+.js-globe .intro { padding-bottom: 12rem; }
+@keyframes globe-in { from { opacity: 0; } to { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-globe.is-ready { animation: none; }
+  .intro .hero-globe.is-ready { animation: none; }
 }
 
 .btn {
@@ -501,21 +511,19 @@ main { outline: none; }
   }
   .site-nav a:hover { color: var(--text); background: var(--raised); }
 
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-    column-gap: 3rem;
-    align-items: center;
-    padding: 4rem 0;
+  .intro { padding: 5rem 0 4rem; }
+  .js-globe .intro { padding-bottom: 5rem; }
+  .intro .hero-globe.is-ready {
+    left: auto;
+    right: -4rem;
+    bottom: -9rem;
+    width: 34rem;
+    height: 34rem;
+    margin-left: 0;
+    opacity: 0.75;
+    animation-name: globe-in-wide;
   }
-  .intro > * { grid-column: 1; }
-  .intro .intro-text { margin-bottom: 0; }
-  .intro .hero-globe {
-    grid-column: 2;
-    grid-row: 1 / span 5;
-    max-width: 26rem;
-    margin: 0;
-  }
+  @keyframes globe-in-wide { from { opacity: 0; } to { opacity: 0.75; } }
 
   .duo {
     display: grid;

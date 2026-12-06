@@ -31,6 +31,16 @@ No geographic dataset was available offline, so the assistant drew coarse contin
 - `src/css/style.css`: globe hidden until the script runs; two-column intro grid at ≥ 900 px; globe up to 17 rem on mobile.
 - Documentation: `docs/03_design.md` §7.2 and §9, `AGENTS.md` and `README.md` repository maps.
 
+## Follow-up prompt
+
+After seeing the first version (a white globe in a separate column of the hero), I wrote:
+
+```
+i expect it will be as background effect
+```
+
+The assistant changed the globe into a background layer: no white disc, positioned behind the intro content, rising from the bottom edge of the intro and fading out with a mask, with lower opacity on mobile (`docs/03_design.md` §7.2). Re-tested as T-46.
+
 ## Problems found
 
 - First render: dots too small and too light to read as a globe; the dots were made round, larger (R/72) and darker (`#4f4a42`), and the marker halo larger.
@@ -43,4 +53,4 @@ The corrections above, before the commit.
 
 ## Verification sources
 
-T-45 in `docs/tests.csv` and `docs/evidence/t6-test-log.md`; `node --check src/js/globe.js`; `python tests/check_site.py` (0 failures). Live re-test after the upload: T-46.
+T-45 in `docs/tests.csv` and `docs/evidence/t6-test-log.md`; `node --check src/js/globe.js`; `python tests/check_site.py` (0 failures). Background version: T-46. Live re-test after the upload: T-47.

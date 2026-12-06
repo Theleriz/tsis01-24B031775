@@ -1,4 +1,4 @@
-/* Hero globe: a dotted Earth drawn on a <canvas>, with one marker on Almaty (KBTU).
+/* Hero globe: a dotted Earth drawn on a <canvas> behind the intro, with one marker on Almaty (KBTU).
    Own work, no library. Land mask: coarse continent outlines drawn by hand for this site,
    rasterised to 2-degree cells and run-length encoded (rows from 89N to 89S, columns from 179W). */
 (function () {
@@ -91,11 +91,9 @@
     var R = c * 0.94;
     ctx.clearRect(0, 0, w, w);
 
-    // Sphere: white disc with a hairline edge.
+    // Sphere edge: a hairline only, so the globe reads as a background layer.
     ctx.beginPath();
     ctx.arc(c, c, R, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
     ctx.lineWidth = ratio;
     ctx.strokeStyle = LINE;
     ctx.stroke();
@@ -165,6 +163,7 @@
 
   resize();
   canvas.className += ' is-ready';
+  document.documentElement.className += ' js-globe';   // reserves room for the globe in the intro
   resize();                       // size is known only once the canvas is displayed
   start = window.performance && window.performance.now ? window.performance.now() : 0;
   draw(CENTRE_LON);

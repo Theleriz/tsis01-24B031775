@@ -120,9 +120,9 @@ After the launch I asked the assistant to remove typical "AI template" patterns 
 The empty right side of the hero (noted in the polish pass) now holds a dotted globe drawn on a `<canvas>` by `js/globe.js` (`ai/exchange-10.md`). The one teal marker is on Almaty, where KBTU is; it connects the page to the plan of an international career without inventing facts.
 
 - **Why not the React component.** The suggested "cobe" Globe component needs React, TypeScript, Tailwind, npm and a build step, which D-03 and AGENTS.md rule out. The idea was rebuilt in plain ES5 with no dependency and no external request, so the CSP is unchanged.
-- **Drawing.** About 2,000 land dots out of a 7,000-point Fibonacci lattice, a white disc with a hairline edge, dots fainter towards the edge. The view is tilted 24° north and centred on Kazakhstan; it sways ±28° over 26 s so Almaty never turns away.
+- **Drawing.** About 2,000 land dots out of a 7,000-point Fibonacci lattice, a hairline edge and no fill, dots fainter towards the edge. The view is tilted 24° north and centred on Kazakhstan; it sways ±28° over 26 s so Almaty never turns away.
 - **Accessibility and cost.** The canvas is decorative (`aria-hidden="true"`) and carries no text, so no translation keys are needed. It is hidden until the script runs (no empty box without JavaScript). Under `prefers-reduced-motion` one static frame is drawn; the animation pauses when the globe is off screen or the tab is hidden.
-- **Layout.** On screens ≥ 900 px the intro is a two-column grid (text, globe up to 26 rem); on smaller screens the globe follows the buttons, up to 17 rem wide.
+- **Layout: background layer.** At my request the globe is a background effect, not a separate picture: it is positioned behind the intro content (`z-index: 0`, no pointer events), rises from the bottom edge of the intro, which clips it (`overflow: hidden`), and fades out with a mask. On screens ≥ 900 px it is 34 rem wide on the right at 75 % opacity; on smaller screens 26 rem, centred under the buttons at 55 % opacity, and the intro gets extra bottom padding only when the script has run (`.js-globe`).
 
 ## 8. Design decisions and trade-offs
 
@@ -165,4 +165,4 @@ The empty right side of the hero (noted in the polish pass) now holds a dotted g
 | 2026-12-06 | 0.1 | Architecture, structure, navigation, language switching, storage, hosting configuration, five design decisions and diagrams drafted with an AI assistant (Claude Code). Requirements AC-12 and AC-15 refined as a result (see 01_requirements.md change log). |
 | 2026-12-06 | 0.2 | Brought in line with the code after the agentic review (`docs/05_ai_review.md`, R-12): intro uses `<h1>`, `.tags` class, form checks by script, example key, menu focus. Added the menu scroll (R-01), focus on opening (R-02), measured header offset (R-05), form without `action` (R-04) and the HSTS/CSP changes (R-06). |
 | 2026-12-06 | 0.3 | Visual polish pass (§7.1): accent only where it means something, weights 500, no uppercase labels or pills, subjects as a numbered list, language keys, 4 px spacing grid, one easing curve; 404 padding fix (D-09). CSS only. |
-| 2026-12-06 | 0.4 | Hero globe (§7.2): `js/globe.js` draws a dotted Earth with a marker on Almaty; the intro becomes a two-column grid on desktop. |
+| 2026-12-06 | 0.4 | Hero globe (§7.2): `js/globe.js` draws a dotted Earth with a marker on Almaty, as a background layer of the intro that rises from its bottom edge. |

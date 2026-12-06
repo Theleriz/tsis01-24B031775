@@ -262,3 +262,11 @@ python tests/check_site.py → 0 failure(s)
 console (errors only): one 404 from an earlier manual request to /missing-page, none from these loads
 node --check src/js/globe.js → OK; python tests/check_site.py → 0 failure(s)
 ```
+
+## T-46 — globe as a background layer of the intro
+
+```
+1280x800 EN: scrollWidth 1265 = clientWidth 1265; globe behind the hero on the right, clipped by .intro, faded by mask
+375x812: scrollWidth kk 375, ru 375, en 375; globe centred under the buttons, opacity 0.55
+python tests/check_site.py → 0 failure(s); node --check src/js/globe.js → OK
+```
