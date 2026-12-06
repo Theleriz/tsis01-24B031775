@@ -43,7 +43,7 @@ node --check src/js/main.js
   - `<meta charset="utf-8">`, viewport meta, meaningful `<title>`, `alt` on every `<img>`.
 - No inline `<script>` or `style=""` attributes (the Content-Security-Policy allows only same-origin files).
 - Only `https://` external links; external links get `target="_blank" rel="noopener noreferrer"` and the translated "(opens in a new tab)" hint.
-- Asset links in `index.html` and `404.html` carry a version string (`css/style.css?v=2`). Raise the number for every asset when any CSS or JS file changes, so that browsers do not combine a new page with an old cached script.
+- Asset links in `index.html` and `404.html` carry a version string (`css/style.css?v=3`). Raise the number for every asset when any CSS or JS file changes, so that browsers do not combine a new page with an old cached script.
 - All files UTF-8 without BOM. Plain ES5-compatible JavaScript in IIFEs; no dependencies.
 - CSS: use the custom properties in `:root`; keep text contrast at least 4.5:1; no fixed widths that can exceed 320 px.
 - Commit messages: short imperative English, prefixed with the task, e.g. `T5: add Kazakh validation messages`.
