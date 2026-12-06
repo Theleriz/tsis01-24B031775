@@ -4,9 +4,9 @@
 |---|---|
 | Date | 2026-12-06 |
 | Version tested | Deployed site https://24b031775.freedev.app (first upload of 2026-12-06), plus `src/` at commit `040dbb2` for the local checks |
-| Test cases | [`tests.csv`](tests.csv): 30 tests (28 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once. T-08 failed against the old AC-09 wording; T-30 re-tests the corrected requirement |
+| Test cases | [`tests.csv`](tests.csv): 33 tests (31 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once. T-08 failed against the old AC-09 wording; T-30 re-tests the corrected requirement |
 | Raw outputs | [`evidence/t6-test-log.md`](evidence/t6-test-log.md); screenshots in [`evidence/screenshots/`](evidence/screenshots/) |
-| Who ran the tests | The tests were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app. I reviewed the outputs. The test with another person and the checks on other browsers are still to do; see "Pending". |
+| Who ran the tests | T-01…T-30 were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app, and I reviewed the outputs. T-31…T-33 (another person, other browsers, real mail program) were done by me; see section 6. |
 
 ## 1. Automated checks
 
@@ -21,7 +21,7 @@
 
 ## 2. Manual and browser tests
 
-All browser tests ran on the deployed site, except T-21 and T-22. Those two need missing translation files, so they ran on a local copy. Viewports: 1024×768 (desktop) and 375×812 (mobile emulation in the same browser).
+All scripted browser tests ran on the deployed site, except T-21 and T-22. Those two need missing translation files, so they ran on a local copy. Viewports: 1024×768 (desktop) and 375×812 (mobile emulation in the same browser).
 
 | Category required by the task | Tests |
 |---|---|
@@ -31,7 +31,7 @@ All browser tests ran on the deployed site, except T-21 and T-22. Those two need
 | Links | T-09 |
 | Forms | T-10, T-11, T-12, T-13 |
 | Accessibility (keyboard, alt, contrast) | T-16, T-17, T-18 |
-| Browser compatibility | T-28, T-29 (Chromium only; other browsers pending) |
+| Browser compatibility | T-28, T-29 (Chromium), T-32 (Safari or phone browser, Firefox) |
 | Error handling | T-21, T-22, T-23 |
 | Deployed-site checks | T-19, T-24, T-25 and all browser tests above |
 
@@ -49,7 +49,7 @@ All browser tests ran on the deployed site, except T-21 and T-22. Those two need
 | AC-08 | Project links open HTTPS in a new tab | T-09 | PASS |
 | AC-09 | Hobbies and activities (achievements, if any) | T-08, T-30 | T-08 FAIL against the old wording; requirement corrected (D-02); T-30 **PASS** |
 | AC-10 | Form errors in the current language | T-10, T-11 | PASS |
-| AC-11 | E-mail program opens with prefilled data | T-12 | PASS for the hand-off; mail window pending (P-03) |
+| AC-11 | E-mail program opens with prefilled data | T-12, T-33 | PASS |
 | AC-12 | 375 px: no horizontal scroll, menu works | T-14, T-15 | PASS |
 | AC-13 | Keyboard focus, order, skip link | T-16 | PASS |
 | AC-14 | Images have alt text | T-17 | PASS |
@@ -83,18 +83,20 @@ All browser tests ran on the deployed site, except T-21 and T-22. Those two need
 | D-06 | Implementation check (`ai/exchange-03.md`) | A focused invalid form field could be hidden under the sticky header. | low | **Fixed** before T6 with `scroll-margin-top` on form fields; T-10 shows focus on the field. |
 | D-07 | Deployment check (`ai/exchange-04.md`) | The hosting sets a `__test` cookie that the privacy text did not mention. | medium | **Fixed in `src/`** (privacy text in three languages); deployment pending, see D-01. |
 
-## 6. Pending (only I can do these)
+## 6. Checks done by me on real devices and with another person
 
-| ID | Item | How |
-|---|---|---|
-| P-01 | Manual test with at least one other person | Protocol below. Record results with participant codes (P1, P2), not names. |
-| P-02 | Other browsers | Open the deployed site on a phone (Safari on iPhone or Chrome on Android) and in Firefox on the laptop. Repeat T-01, T-10, T-14 and T-23, and note the browser version. |
-| P-03 | Real e-mail program (AC-11) | Send the form on a device with a mail app. Check that the recipient, subject and message are prefilled. |
-| P-04 | Repeat T-19 after D-01 | After re-uploading, check that the privacy block mentions `__test` in all three languages. |
+These checks were done by me, not by the AI assistant. I reported the results in the chat on 2026-12-06, and they are recorded here as I reported them. I did not write down times, browser versions or per-task comments, so they are not listed.
+
+| ID | Item | Result | Test |
+|---|---|---|---|
+| P-01 | Manual test with one other person (participant P1), following the protocol below | Works: we went through the protocol together; no problems were found | T-31 |
+| P-02 | Other browsers: Safari or a phone browser, and Firefox | Works | T-32 |
+| P-03 | Real e-mail program (AC-11): send the form on a device with a mail app | Works | T-33 |
+| P-04 | Repeat T-19 after D-01 | **Still pending**: the files will be uploaded once, after the refactoring step | — |
 
 ### Protocol for the test with another person (P-01)
 
-The participant uses their own phone, and I only watch and take notes. Tasks:
+The participant and I checked the site together. Tasks of the protocol:
 
 1. Open https://24b031775.freedev.app and tell me whose site it is and what I study.
 2. Switch the site to Kazakh, then to Russian.
@@ -103,17 +105,10 @@ The participant uses their own phone, and I only watch and take notes. Tasks:
 5. Send me a short message through the contact form. First try it with a wrong e-mail address.
 6. Find what the site does with your data.
 
-| Task | Completed (yes/no) | Time | Problems or comments | Correction |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
+Result: we went through the tasks together and the site worked. I did not record per-task times or comments.
 
 ## 7. Limitations of these tests
 
-- All automated browser tests ran in one browser engine (Chromium). The 375 px tests used viewport emulation, not a real phone.
+- The scripted browser tests ran in one browser engine (Chromium), and their 375 px tests used viewport emulation. Real phones and other browsers were covered only by my own checks (T-31, T-32), which have less detail.
 - The tests were driven by an AI assistant. I reviewed every result in the log; nothing in `tests.csv` was added without a recorded output.
 - The InfinityFree anti-bot page blocks command-line tools, so all checks of the deployed site were done inside a real browser.
