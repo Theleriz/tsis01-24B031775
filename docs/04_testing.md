@@ -1,0 +1,119 @@
+# T6. Testing, security and quality
+
+| Item | Value |
+|---|---|
+| Date | 2026-12-06 |
+| Version tested | Deployed site https://24b031775.freedev.app (first upload of 2026-12-06), plus `src/` at commit `040dbb2` for the local checks |
+| Test cases | [`tests.csv`](tests.csv): 29 tests (27 PASS, 2 FAIL); every AC-01…AC-17 is covered at least once |
+| Raw outputs | [`evidence/t6-test-log.md`](evidence/t6-test-log.md); screenshots in [`evidence/screenshots/`](evidence/screenshots/) |
+| Who ran the tests | The tests were run with the AI assistant (Claude Code) in the built-in Chromium browser of the Claude desktop app. I reviewed the outputs. The test with another person and the checks on other browsers are still to do; see "Pending". |
+
+## 1. Automated checks
+
+| Check | Tool / command | What it covers | Result |
+|---|---|---|---|
+| Static site check | `python tests/check_site.py` | UTF-8 without BOM; course markers (`data-testid` for kk, ru, en and menu; 8 `data-section` values exactly once); `<meta charset>`, viewport, title; `alt` on every `<img>`; no `http://` links or assets; internal anchors and local files exist; every `data-i18n` key exists in `kk.js` and `ru.js` and no key is unused; `404.html` and `.htaccess` rules | 0 failures (T-26) |
+| JavaScript syntax | `node --check` on `js/i18n.js`, `js/main.js`, `locales/kk.js`, `locales/ru.js` | Parse errors | OK (T-26) |
+| ES5-only syntax | `grep` for `=>`, `let`, `const` and template literals in `src/js` and `src/locales` | Older browsers can parse the scripts (AGENTS.md rule) | No matches (T-28) |
+| Colour contrast | WCAG 2.x relative-luminance formula over all text/background pairs in `:root` | NFR accessibility, ≥ 4.5:1 | Lowest 6.57:1 (T-18) |
+| Secret scan | `git log -p --all` searched for password, passwd, api key, secret, token, FTP user/password and private key headers | No credentials in the repository or its history | Only rule text in docs, no values (T-27) |
+| In-page scripts | Short JavaScript checks run in the browser (language coverage of all 72 keys, overflow at 375 px, focus order, headers) | Repeatable checks on the deployed site | See the log |
+
+## 2. Manual and browser tests
+
+All browser tests ran on the deployed site, except T-21 and T-22. Those two need missing translation files, so they ran on a local copy. Viewports: 1024×768 (desktop) and 375×812 (mobile emulation in the same browser).
+
+| Category required by the task | Tests |
+|---|---|
+| Navigation | T-04, T-05 |
+| Three-language switching | T-01, T-02, T-03 (and every content test in KK, RU, EN) |
+| Responsive layouts (375 px and desktop) | T-14, T-15 |
+| Links | T-09 |
+| Forms | T-10, T-11, T-12, T-13 |
+| Accessibility (keyboard, alt, contrast) | T-16, T-17, T-18 |
+| Browser compatibility | T-28, T-29 (Chromium only; other browsers pending) |
+| Error handling | T-21, T-22, T-23 |
+| Deployed-site checks | T-19, T-24, T-25 and all browser tests above |
+
+## 3. Traceability: acceptance criteria → tests
+
+| AC | Short description | Tests | Result |
+|---|---|---|---|
+| AC-01 | KK switches all text, title, meta, `lang` | T-01 | PASS |
+| AC-02 | KK → RU → EN, no untranslated strings | T-02 | PASS |
+| AC-03 | Chosen language is remembered | T-03 | PASS |
+| AC-04 | Name, intro, switcher on the first screen | T-04 | PASS |
+| AC-05 | Education reachable from navigation | T-05 | PASS |
+| AC-06 | Subjects with name and description | T-06 | PASS |
+| AC-07 | Plans in the selected language | T-07 | PASS |
+| AC-08 | Project links open HTTPS in a new tab | T-09 | PASS |
+| AC-09 | Hobbies, achievements, activities | T-08 | **FAIL** (no achievements; see D-02) |
+| AC-10 | Form errors in the current language | T-10, T-11 | PASS |
+| AC-11 | E-mail program opens with prefilled data | T-12 | PASS for the hand-off; mail window pending (P-03) |
+| AC-12 | 375 px: no horizontal scroll, menu works | T-14, T-15 | PASS |
+| AC-13 | Keyboard focus, order, skip link | T-16 | PASS |
+| AC-14 | Images have alt text | T-17 | PASS |
+| AC-15 | Privacy statement, no own cookies | T-19, T-20 | **FAIL** on the deployed site (old files, D-01); PASS in `src/` |
+| AC-16 | Page usable without translation data | T-21, T-22 | PASS |
+| AC-17 | Not-found page with link home | T-23 | PASS |
+
+## 4. Security and dependability review
+
+| Area | What was checked | Finding |
+|---|---|---|
+| HTTPS | `http://` request, final URL, insecure references (T-24) | Redirects to HTTPS; 0 `http://` references. Certificate is the InfinityFree system-wide one for free subdomains. |
+| Security headers | Response headers of the deployed page (T-25) | `Content-Security-Policy` (same-origin scripts and styles only, `frame-ancestors 'none'`, `object-src 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` are sent. |
+| Input validation | Empty fields, invalid e-mail, 2001-character message, HTML/script in fields (T-10, T-13) | All rejected or treated as text. Text is inserted with `textContent` only; the message leaves the browser only through the visitor's own e-mail program. |
+| Data storage | Cookies and `localStorage` in the browser (T-19) | The site's code stores only `lang` in `localStorage`. The only cookie is `__test` from the hosting anti-bot system (disclosed in `src/`, not yet on the deployed site). No form data is stored or sent to a server. |
+| Secret handling | History scan (T-27); `.gitignore` | No credentials anywhere. Hosting and FTP details are never written to files; `.claude/`, `task/` and `dist/` are ignored. |
+| Authentication | Scope (D-05 in `03_design.md`) | None: the site has no accounts or admin area, so there is no login to attack. |
+| Graceful failure | Missing dictionaries (T-21, T-22), unknown URL (T-23), JavaScript disabled (by design) | The page falls back to English and stays usable; the 404 page works. Without JavaScript the content stays readable in English (D-02 in `03_design.md`), but the mobile menu does not open; on a phone the blocks are still reachable by scrolling. |
+| Third-party code | Dependencies | None: no frameworks, CDNs, web fonts or analytics, so there is no supply-chain risk on the page. |
+| Backup of source | Repository | Full source and history on GitHub (`Theleriz/tsis01-24B031775`) and on my laptop; the deployed copy can be rebuilt from `src/` at any time. |
+
+## 5. Defects and corrections
+
+| ID | Found by | Defect | Severity | Status / correction |
+|---|---|---|---|---|
+| D-01 | T-19 | The deployed site still has the privacy text without the hosting-cookie sentence (`index.html`, `locales/kk.js`, `locales/ru.js` were changed after the first upload). | medium | **Open.** Upload the three files again from `src/` and repeat T-19. |
+| D-02 | T-08 | AC-09 asks for achievements, but none are listed: I did not supply any, and inventing them is forbidden (F-03). | low | **Open: owner decision.** Either reword FR-07 / AC-09 to "achievements, if any" (with a change-log entry), or add a real achievement. |
+| D-03 | T-29 | Chromium logs a "Mixed Content" warning because the form's `action` is `mailto:` (kept as a no-JavaScript fallback). The form still works. | low | **Open.** Candidate for the refactoring step: remove the `action` fallback, or keep it and record the warning as accepted. |
+| D-04 | T-05, T-15 | At 1024 px the header wraps to two lines in KK and RU (89 px), but `scroll-margin-top` assumes 64 px. Sections reached from the menu start partly under the header; headings stay visible because of section padding. | low | **Open.** Candidate for the refactoring step (e.g. a smaller nav gap or a later breakpoint for the inline nav). |
+| D-05 | T-22 | If one dictionary fails to load, pressing its button does nothing, with no message. | low | **Accepted.** Files are served from the same host, so this is unlikely; the page stays usable. |
+| D-06 | Implementation check (`ai/exchange-03.md`) | A focused invalid form field could be hidden under the sticky header. | low | **Fixed** before T6 with `scroll-margin-top` on form fields; T-10 shows focus on the field. |
+| D-07 | Deployment check (`ai/exchange-04.md`) | The hosting sets a `__test` cookie that the privacy text did not mention. | medium | **Fixed in `src/`** (privacy text in three languages); deployment pending, see D-01. |
+
+## 6. Pending (only I can do these)
+
+| ID | Item | How |
+|---|---|---|
+| P-01 | Manual test with at least one other person | Protocol below. Record results with participant codes (P1, P2), not names. |
+| P-02 | Other browsers | Open the deployed site on a phone (Safari on iPhone or Chrome on Android) and in Firefox on the laptop. Repeat T-01, T-10, T-14 and T-23, and note the browser version. |
+| P-03 | Real e-mail program (AC-11) | Send the form on a device with a mail app. Check that the recipient, subject and message are prefilled. |
+| P-04 | Repeat T-19 after D-01 | After re-uploading, check that the privacy block mentions `__test` in all three languages. |
+
+### Protocol for the test with another person (P-01)
+
+The participant uses their own phone, and I only watch and take notes. Tasks:
+
+1. Open https://24b031775.freedev.app and tell me whose site it is and what I study.
+2. Switch the site to Kazakh, then to Russian.
+3. Find which subjects I have completed and name one.
+4. Open one of my projects on GitHub, then come back.
+5. Send me a short message through the contact form. First try it with a wrong e-mail address.
+6. Find what the site does with your data.
+
+| Task | Completed (yes/no) | Time | Problems or comments | Correction |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+
+## 7. Limitations of these tests
+
+- All automated browser tests ran in one browser engine (Chromium). The 375 px tests used viewport emulation, not a real phone.
+- The tests were driven by an AI assistant. I reviewed every result in the log; nothing in `tests.csv` was added without a recorded output.
+- The InfinityFree anti-bot page blocks command-line tools, so all checks of the deployed site were done inside a real browser.

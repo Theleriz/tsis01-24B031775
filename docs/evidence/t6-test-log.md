@@ -1,0 +1,185 @@
+# T6 test log — 2026-12-06
+
+These are the raw outputs behind `docs/tests.csv`. The tests ran in the Chromium-based built-in browser of the Claude desktop app (Code tab). The browser was driven by the AI assistant, and I checked the results. Each check is a short script run in the page, or a keyboard action followed by a script that reads the result. Values are copied from the tool output and shortened only where marked with "…".
+
+- Deployed site: https://24b031775.freedev.app (the version uploaded on 2026-12-06, before the privacy-text update).
+- Local copies: `python -m http.server` on 127.0.0.1.
+
+## T-01, T-02 — language switching (deployed, 1024×768)
+
+The test switched EN → KK → RU → EN and compared every `[data-i18n]` element with its English text.
+
+```
+kk: { keys: 72, identicalToEnglish: [], lang: "kk", titleChanged: true, metaChanged: true, pressed: "true" }
+ru: { keys: 72, identicalToEnglish: [], lang: "ru", titleChanged: true, metaChanged: true, pressed: "true" }
+en: { lang: "en", title: "Zhanat Rishat — Information Systems student at KBTU" }
+kkLetters: true
+```
+
+## T-03 — saved language (deployed)
+
+```
+click RU → localStorage.lang = "ru"
+open https://24b031775.freedev.app/ again → { lang: "ru", h2: "Образование" }
+```
+
+## T-04, T-05, T-09, T-17 — first screen, Education link, external links, images (deployed, 1024×768)
+
+```
+ac04: { viewport: "1024x768", name: true, intro: true, switcher: true }   (all inside the first viewport)
+ac05: { hash: "#education", headerH: 89, sectionTop (after scroll): 72,
+        text: "Образование | Университет · сейчас | Казахстанско-Британский технический университет (КБТУ) |
+               Информационные системы · 3 курс | Школа | Средняя школа Жанаталап | Село Жанаталап" }
+external links: 4 × { https: true, target: "_blank", rel: "noopener noreferrer", new-tab hint: true }
+  https://github.com/Theleriz, https://github.com/Theleriz/TaskBoot, https://github.com/Theleriz/OpenCapClone, https://github.com/Theleriz
+  TaskBoot opened: title "GitHub - Theleriz/TaskBoot · GitHub"; OpenCapClone → 200; profile → 200
+ac14: { img: 0, svgs: 3, svgsHidden: true }
+cookies: ["__test"]   localStorage keys: ["lang"]   transferred page weight ≈ 14 KB
+```
+
+## T-06, T-07, T-08 — content in three languages (deployed)
+
+```
+en: { subjects: "6 cards, all filled=true", plans: 88 chars, activities: 6 items, projects: 2 }
+kk: { subjects: "6 cards, all filled=true", plans: 109 chars, activities: 6 items, projects: 2 }
+ru: { subjects: "6 cards, all filled=true", plans: 106 chars, activities: 6 items, projects: 2 }
+```
+
+The activities block contains 3 hobbies and 3 activities beyond studies. It has no achievements list: no awards were supplied (F-03 in `docs/02_content_privacy.md`).
+
+## T-10 … T-13 — contact form (deployed)
+
+Input: name and message empty, e-mail `not-an-email`, then Send.
+
+```
+invalid: { errors: ["Please enter your name.", "Please enter a valid e-mail address.",
+                    "Please write a message (up to 2000 characters)."],
+           focus: "cf-name", ariaInvalid: ["true","true","true"], describedBy: "cf-email-error",
+           status: "", stayed on page: true }
+errorsInKk: ["Атыңызды енгізіңіз.", "Дұрыс электрондық пошта мекенжайын енгізіңіз.", "Хабарлама жазыңыз (2000 таңбаға дейін)."]
+```
+
+In RU, the same input gives the result in screenshot `screenshots/t11-form-errors-ru.jpg`.
+
+Valid input: name `<b id="inj">x</b>`, e-mail `tester@example.com`, message `Hello <script>x</script>`.
+
+```
+valid: { errorsVisible: 0, injectedElement: false,
+         status: "Your e-mail program has been opened. If nothing happened, write to r_zhanat@kbtu.kz." }
+message of 2001 characters: maxlength = 2000, over2000Rejected: true
+second valid run (name "Test Reader"): same status text; no network request was made
+```
+
+The hand-off is `window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)` (`src/js/main.js:96`). The embedded browser has no e-mail program, so the mail window itself could not be observed.
+
+## T-14 — 375×812 (deployed)
+
+```
+before: { w: 375, scrollW: 375, menuVisible: true, langVisible: true, navShown: false, expanded: "false" }
+menu click: { expanded: "true", navShown: true, links: 8 }
+Escape: { expanded: "false", focusOnMenu: true }
+menu → "Projects": { expanded: "false", hash: "#projects" }
+overflowing elements: []
+per language: kk { scrollW: 375, over: 0 }, ru { scrollW: 375, over: 0 }, en { scrollW: 375, over: 0 }
+```
+
+Screenshot: `screenshots/t14-mobile-375-kk-menu.jpg`.
+
+## T-15 — desktop 1024×768 (deployed)
+
+```
+kk { scrollW: 1009, headerH: 89 }, ru { scrollW: 1009, headerH: 89 }, en { scrollW: 1009, headerH: 65 }
+menuButtonShown: false, navVisible: true, .duo columns: "304.263px 608.537px"
+```
+
+`scrollW` 1009 is the viewport width minus the vertical scrollbar, so there is no horizontal scrolling.
+
+## T-16 — keyboard (deployed)
+
+```
+1st Tab → "skip-link 'Skip to content'", visible: true, outline: "solid 2.4px"
+4th Tab → "Education" (nav)
+focus order: Skip to content, Zhanat Rishat, About, Education, Subjects, Activities, Projects, Plans,
+             Contact, Privacy, lang-kk, lang-ru, lang-en, Contact me, GitHub (opens in a new tab), Public repository on … (24 focusable in total)
+elements with positive tabindex: 0
+```
+
+## T-18 — colour contrast (computed from `:root` in `src/css/style.css`)
+
+```
+15.59  text on bg            6.92  muted on bg           7.41  muted on white
+ 7.00  accent on bg           7.50  accent on white        7.50  white on accent
+10.54  white on accent-strong 9.02  accent-strong on accent-soft
+ 6.57  error on white        14.30  muted on accent-soft (nav hover)
+```
+
+## T-19, T-20 — privacy
+
+```
+deployed: "/", "/locales/kk.js", "/locales/ru.js" contain "__test": false   (deployedUpToDate: false)
+src: grep -c "__test" → src/index.html 1, src/locales/kk.js 1, src/locales/ru.js 1
+```
+
+## T-21, T-22 — translation data missing (local copy on port 8138)
+
+Copy of `src/` with `locales/kk.js` removed. Browser languages: `["ru", "en-US", "kk"]`.
+
+```
+first load (nothing saved) → lang "ru"
+click KK → { lang: "ru", h: "Образование", pressed: kk:false ru:true en:false, saved: null }
+click EN → { lang: "en", h: "Education" }
+localStorage.lang = "kk", reload → { lang: "ru", saved: "kk", title in Russian, form error "Пожалуйста, укажите имя." }
+```
+
+Then `locales/ru.js` was removed as well (no dictionary can be loaded):
+
+```
+reload → { lang: "en", title: "Zhanat Rishat — Information Systems student at KBTU", h: "Education",
+           emptyVisible: 0, sections: 8 }
+click RU → lang stays "en"
+invalid form → "Please enter your name."
+nav "Contact" → hash "#contact"
+console: only "Failed to load resource: 404" for the missing files
+```
+
+## T-23 — not-found page (deployed)
+
+```
+fetch /no-such-page-t6 → 404, trilingual text present
+page: "Бет табылмады", "Страница не найдена", "Page not found", three links to "/"
+```
+
+Screenshot: `screenshots/t23-404-deployed.jpg`.
+
+## T-24, T-25 — HTTPS, assets, headers (deployed)
+
+```
+open http://24b031775.freedev.app/ → final URL https://24b031775.freedev.app/
+/ → 200 text/html; charset=utf-8; http:// references in the page: 0
+/css/style.css 200 text/css; charset=utf-8          /js/i18n.js 200 application/javascript; charset=utf-8
+/js/main.js 200 application/javascript; …           /locales/kk.js 200 …   /locales/ru.js 200 …
+/favicon.svg 200 image/svg+xml; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self';
+                         connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; object-src 'none'
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+```
+
+## T-26, T-27, T-28 — automated and static checks (local)
+
+```
+python tests/check_site.py → … PASS .htaccess routes 404 to 404.html / 0 failure(s)
+node --check src/js/i18n.js, src/js/main.js, src/locales/kk.js, src/locales/ru.js → OK
+git log -p --all | grep -iE "password|passwd|api[_-]?key|secret|token|ftp(user|pass)|BEGIN (RSA|OPENSSH)"
+  → only rule text in AGENTS.md and docs (e.g. "Never commit passwords, API keys, tokens…"); no values
+grep -nE "=>|\blet |\bconst |`" src/js/*.js src/locales/*.js → no matches (ES5 syntax only)
+```
+
+## T-29 — console (deployed)
+
+```
+[warn] Mixed Content: The page at 'https://24b031775.freedev.app/' was loaded over a secure connection,
+       but contains a form that targets an insecure endpoint 'mailto:r_zhanat@kbtu.kz'. …
+errors: none
+```
