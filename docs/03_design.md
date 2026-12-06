@@ -1,6 +1,6 @@
 # T3. Software design
 
-Version: 0.3 (visual polish pass, CSS only)
+Version: 0.4 (visual polish pass and hero globe)
 Date: 2026-12-06
 Inputs: [01_requirements.md](01_requirements.md), [02_content_privacy.md](02_content_privacy.md)
 
@@ -26,6 +26,7 @@ src/                      → uploaded to htdocs/
   css/style.css           all styles (custom properties, mobile-first)
   js/i18n.js              language switching module
   js/main.js              mobile menu, contact form, scroll animations
+  js/globe.js             decorative dotted globe in the hero (canvas)
   locales/kk.js           Kazakh dictionary
   locales/ru.js           Russian dictionary
 ```
@@ -114,6 +115,15 @@ After the launch I asked the assistant to remove typical "AI template" patterns 
 - **Rhythm and motion.** Spacing values moved to a 4 px grid (0.25 rem steps); one easing curve `cubic-bezier(0.22, 1, 0.36, 1)` for hovers and the reveal, which now rises 8 px instead of 14 px. Transitions name their properties (no `all`).
 - **Bug fixed on the way:** on screens ≥ 640 px the 404 page had no top padding, because `.container` in the media query overrode `.not-found` (D-09).
 
+### 7.2 Hero globe (v0.4)
+
+The empty right side of the hero (noted in the polish pass) now holds a dotted globe drawn on a `<canvas>` by `js/globe.js` (`ai/exchange-10.md`). The one teal marker is on Almaty, where KBTU is; it connects the page to the plan of an international career without inventing facts.
+
+- **Why not the React component.** The suggested "cobe" Globe component needs React, TypeScript, Tailwind, npm and a build step, which D-03 and AGENTS.md rule out. The idea was rebuilt in plain ES5 with no dependency and no external request, so the CSP is unchanged.
+- **Drawing.** About 2,000 land dots out of a 7,000-point Fibonacci lattice, a white disc with a hairline edge, dots fainter towards the edge. The view is tilted 24° north and centred on Kazakhstan; it sways ±28° over 26 s so Almaty never turns away.
+- **Accessibility and cost.** The canvas is decorative (`aria-hidden="true"`) and carries no text, so no translation keys are needed. It is hidden until the script runs (no empty box without JavaScript). Under `prefers-reduced-motion` one static frame is drawn; the animation pauses when the globe is off screen or the tab is hidden.
+- **Layout.** On screens ≥ 900 px the intro is a two-column grid (text, globe up to 26 rem); on smaller screens the globe follows the buttons, up to 17 rem wide.
+
 ## 8. Design decisions and trade-offs
 
 | ID | Decision | Alternatives considered | Why this one | Trade-off accepted |
@@ -127,6 +137,7 @@ After the launch I asked the assistant to remove typical "AI template" patterns 
 ## 9. Reuse and licenses
 
 - No third-party code, CSS framework, font or icon set is used. Icons, if any, are simple inline SVGs drawn for this site (own work).
+- The hero globe (`js/globe.js`) is own code written for this site. It imitates the idea of the React/WebGL "cobe" globe component, but no code from it is used. The land mask comes from coarse continent outlines drawn by hand for this site and rasterised to 2° cells; it is deliberately approximate.
 - Built-in browser features are reused instead of libraries: `maxlength` on the form fields (the checks themselves are a small script with translated messages, because the form uses `novalidate`), `IntersectionObserver` (animations), `localStorage`.
 - AI-generated code is reviewed and owned by me; the AI tool and model are recorded in `ai/`.
 - `LICENSES.md` lists every external item; at present it records that no third-party assets are used and that the project repositories are linked, not copied.
@@ -154,3 +165,4 @@ After the launch I asked the assistant to remove typical "AI template" patterns 
 | 2026-12-06 | 0.1 | Architecture, structure, navigation, language switching, storage, hosting configuration, five design decisions and diagrams drafted with an AI assistant (Claude Code). Requirements AC-12 and AC-15 refined as a result (see 01_requirements.md change log). |
 | 2026-12-06 | 0.2 | Brought in line with the code after the agentic review (`docs/05_ai_review.md`, R-12): intro uses `<h1>`, `.tags` class, form checks by script, example key, menu focus. Added the menu scroll (R-01), focus on opening (R-02), measured header offset (R-05), form without `action` (R-04) and the HSTS/CSP changes (R-06). |
 | 2026-12-06 | 0.3 | Visual polish pass (§7.1): accent only where it means something, weights 500, no uppercase labels or pills, subjects as a numbered list, language keys, 4 px spacing grid, one easing curve; 404 padding fix (D-09). CSS only. |
+| 2026-12-06 | 0.4 | Hero globe (§7.2): `js/globe.js` draws a dotted Earth with a marker on Almaty; the intro becomes a two-column grid on desktop. |

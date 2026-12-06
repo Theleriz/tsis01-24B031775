@@ -29,6 +29,7 @@ src/                 website, uploaded to htdocs unchanged
   css/style.css      all styles
   js/i18n.js         language switching
   js/main.js         mobile menu, contact form, reveal animation
+  js/globe.js        decorative dotted globe in the hero (canvas)
   locales/kk.js      Kazakh dictionary
   locales/ru.js      Russian dictionary
   favicon.svg
@@ -61,6 +62,7 @@ Optional JavaScript syntax check (Node.js):
 ```
 node --check src/js/i18n.js
 node --check src/js/main.js
+node --check src/js/globe.js
 ```
 
 ## Deployment

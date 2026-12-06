@@ -15,6 +15,7 @@ python -m http.server 8137 --directory src    # run locally → http://localhost
 python tests/check_site.py                      # automated checks, must report 0 failures
 node --check src/js/i18n.js                     # optional syntax check
 node --check src/js/main.js
+node --check src/js/globe.js
 ```
 
 ## Repository map
@@ -25,6 +26,7 @@ node --check src/js/main.js
 | `src/locales/kk.js`, `src/locales/ru.js` | Kazakh and Russian dictionaries (`'key': 'text'`). |
 | `src/js/i18n.js` | Language switching; reads English from the DOM, applies dictionaries. |
 | `src/js/main.js` | Mobile menu, contact form validation and `mailto:` hand-off, reveal animation. |
+| `src/js/globe.js` | Decorative dotted globe in the hero (canvas, own code, hand-drawn land mask), marker on Almaty. |
 | `src/css/style.css` | All styles, mobile-first, one breakpoint at 900 px. |
 | `src/404.html`, `src/.htaccess` | Not-found page; HTTPS redirect and headers. |
 | `docs/requirements.csv` | FR / NFR / US / AC with stable IDs. |

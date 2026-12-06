@@ -252,3 +252,13 @@ console (errors only): no messages
 /404.html at 660 px: padding-top was 0 (D-09); after the fix (.container.not-found) padding-top 64px
 python tests/check_site.py → 0 failure(s)
 ```
+
+## T-45 — local re-test with the hero globe (?v=5)
+
+```
+375x812: scrollWidth kk 375, ru 375, en 375; canvas.hero-globe is-ready, clientWidth 320 (CSS max-width later set to 17rem)
+1280x800 EN: canvas clientWidth 416, backing store 520 (devicePixelRatio 1.25); marker on Almaty visible
+1024x768 RU: header 89 px, --header-offset 89px, scrollWidth 1009 = clientWidth 1009, globe 416 px
+console (errors only): one 404 from an earlier manual request to /missing-page, none from these loads
+node --check src/js/globe.js → OK; python tests/check_site.py → 0 failure(s)
+```
